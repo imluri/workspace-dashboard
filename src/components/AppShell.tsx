@@ -148,7 +148,7 @@ export function AppShell() {
           </kbd>
         </button>
         <nav className="sidebar-scroll">
-          <GroupedNavigation />
+          <GroupedNavigation onOpen={() => setAccountOpen(false)} />
           <div className="sidebar-note">
             <span className="note-icon">
               <IconHelpCircle size={18} />

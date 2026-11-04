@@ -78,7 +78,9 @@ The parser falls back to seed data when stored JSON is unavailable or malformed.
 
 No historical series is present. Add a line chart or period comparison only after your adapter supplies the corresponding historical records and date window. Keep chart labels, date basis and accessible text available without hover.
 
-`GroupedNavigation.tsx` keeps desktop sections in compact flyouts with normal links and Escape support. Smaller screens retain search navigation. Keep navigation groups and search entries in `config.ts` aligned with your backend permissions.
+`GroupedNavigation.tsx` opens desktop sections on fine-pointer hover after a short intent delay. One mounted top-layer panel follows the current group; preserve that host and retarget its spring rather than remounting or resetting it between groups. A small leave grace period lets the pointer cross the gap. Hover never steals focus or replaces a keyboard-focused menu. Click, native Enter/Space, arrow keys, Tab and Escape remain available, and smaller screens retain search navigation.
+
+Keep the panel's stable vertical scrollbar gutter during auto-height measurement and animation. This prevents short and long groups from changing the width of menu text. Measure the untransformed border box, round fractional heights up and cap the panel to the viewport; long groups scroll inside it. Reduced motion must preserve viewport positioning while skipping interpolation. The optional `onOpen` callback closes the shell's account menu. Keep navigation groups and search entries in `config.ts` aligned with your backend permissions.
 
 `src/styles/workspace-current.css` contains the shared work desks and layered UI. `src/styles/overview-decision.css` contains the overview's metric and action layout. The spring controller is documented in [MOTION.md](MOTION.md).
 

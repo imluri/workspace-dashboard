@@ -313,16 +313,44 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
 }
 .nav-flyout {
   position: fixed;
-  left: calc(var(--sidebar-width) - 4px);
+  inset: auto;
+  top: 0;
+  left: 0;
+  margin: 0;
   z-index: 60;
-  width: min(330px, calc(100vw - var(--sidebar-width) - 16px));
+  width: 330px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
   background: var(--surface);
   padding: 18px 12px 10px;
   border: 1px solid var(--edge);
   border-radius: 16px;
   box-shadow: var(--shadow-floating);
-  max-height: calc(100dvh - 95px);
-  overflow: auto;
+  max-height: calc(100dvh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  transform-origin: 0 0;
+  transition: height 160ms cubic-bezier(0.22, 0.68, 0.3, 1);
+  contain: layout style;
+}
+.nav-flyout[hidden] {
+  display: none !important;
+}
+.nav-flyout[data-open],
+.nav-flyout:popover-open {
+  display: block;
+}
+.nav-flyout::backdrop {
+  background: transparent;
+}
+@supports not (scrollbar-gutter: stable) {
+  /* Reserve the same text width during short, tall and auto-height states. */
+  .nav-flyout {
+    overflow-y: scroll;
+  }
 }
 .nav-flyout .nav-item {
   gap: 12px;
@@ -476,5 +504,10 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
     translate: none !important;
     scale: none !important;
     opacity: 1 !important;
+  }
+  .nav-flyout[data-ui-motion] {
+    /* These values position the popup in the viewport, so retain them. */
+    translate: var(--ui-motion-x, 0px) var(--ui-motion-y, 0px) !important;
+    transition: none;
   }
 }

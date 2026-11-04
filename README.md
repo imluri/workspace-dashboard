@@ -27,7 +27,9 @@ Use it for an internal tool, client portal, operations dashboard or your next pr
 ## What’s included
 
 - A fixed header, persistent desktop sidebar and anchored account/settings menu.
-- Compact work-area flyouts that keep a growing navigation rail manageable.
+- Work-area menus that open on desktop hover, with one panel that smoothly moves between groups.
+- Stable scrollbar spacing keeps menu text aligned during resizing; long menus scroll inside the panel.
+- Click and keyboard controls, touch navigation, pointer-gap grace and reduced-motion positioning.
 - Four key totals at the top, followed by actionable work queues and compact quick actions.
 - Overdue work first, with queue links that open the matching project or invitation filters.
 - Compact billing and space comparisons with expandable counting details, work desks and CSV export.
