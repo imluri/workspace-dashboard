@@ -84,6 +84,10 @@ For complex spreadsheet-style interfaces, choose a table library with the necess
 
 ## Layout utilities
 
+The overview adds `OperationalSnapshot` in `src/components/OperationalSnapshot.tsx`. Pass `hidden` to retain its native detail state while applying a display preference. It demonstrates labelled current-total comparisons with accessible text and expandable counting details. Its invoice and booking figures are fixed fictional examples, ready to replace with your own permitted aggregate data.
+
+The top totals and pending work come from `buildOverview(projects, people, now?)` in `src/lib/overview.ts`. `openQueueCount` counts work categories, so it can differ from a sum of the row counts. Use `isProjectOverdue` for the same local-calendar due-date rule in destination filters. Zero is an empty count; when adding an API, render an unavailable response separately with an explanation and retry action.
+
 - `.form-grid`: two columns, stacked below 600px.
 - `.filter-toolbar`: aligned search, dropdowns, result count and view controls.
 - `.element-demo`: wrapping action row with consistent gaps.

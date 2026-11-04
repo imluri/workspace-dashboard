@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { IconDownload, IconSearch, IconUserPlus, IconMail } from '@tabler/icons-react';
 import { useWorkspace, downloadCsv } from '../store';
 import {
@@ -15,6 +16,20 @@ import { PersonDialog } from '../components/RecordDialogs';
 
 export function People() {
   const { data, toast } = useWorkspace();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedStatus = searchParams.get('status');
+  const status =
+    requestedStatus === 'Active' || requestedStatus === 'Invited'
+      ? requestedStatus
+      : 'All statuses';
+  const setStatus = (value: string) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value === 'All statuses') next.delete('status');
+      else next.set('status', value);
+      return next;
+    });
+  };
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('All roles');
   const [open, setOpen] = useState(false);
@@ -25,7 +40,8 @@ export function People() {
       `${person.name} ${person.email} ${person.department}`
         .toLowerCase()
         .includes(query.toLowerCase()) &&
-      (role === 'All roles' || role === person.role),
+      (role === 'All roles' || role === person.role) &&
+      (status === 'All statuses' || status === person.status),
   );
   return (
     <>
@@ -89,6 +105,16 @@ export function People() {
             <option key={value}>{value}</option>
           ))}
         </select>
+        <select
+          className="form-select filter-select"
+          aria-label="Filter people by status"
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
+        >
+          {['All statuses', 'Active', 'Invited'].map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
         <span className="results-count">{people.length} people</span>
       </div>
       <Card className="flush-card">
@@ -102,6 +128,7 @@ export function People() {
                 onClick={() => {
                   setQuery('');
                   setRole('All roles');
+                  setStatus('All statuses');
                 }}
               >
                 Clear filters

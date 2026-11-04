@@ -45,7 +45,7 @@ Inter and Sora are bundled through Fontsource. No third-party font request is ne
 
 - Desktop: fixed header, 242px rail, scrollable navigation and anchored account footer.
 - At 860px and below: the rail is replaced with a rounded search trigger. Account settings remain accessible from the header avatar.
-- Dashboard grids collapse progressively. Quick actions use two columns on narrow screens.
+- The overview uses a 12-column grid with 8px spacing units. Its four summary cards become two columns on narrow screens; work queues and quick actions stack.
 - At 600px and below: table rows become labelled cards, page action buttons share the full row, form grids stack and dialog actions fill the available width.
 - Search and record dialogs use the native dialog top layer, with Escape dismissal and browser focus containment.
 - The floating guide clamps to the viewport, supports desktop resizing and can expand. The fullscreen view makes the underlying shell inert until closed.
@@ -70,11 +70,17 @@ The parser falls back to seed data when stored JSON is unavailable or malformed.
 
 ### Current overview patterns
 
-`Overview.tsx` mirrors the current workspace organization: quick actions, work-area desks, current-record glance indicators, actionable queues and scoped summary cards. Fixed billing and room examples are labelled as fictional and retain their basis in CSV exports. Replace those examples with aggregate endpoints scoped by the authenticated account’s server-side permissions. Display preferences are not permission controls.
+`Overview.tsx` puts four current-record indicators first, then work queues beside quick actions. Detailed summaries, work-area desks and tables follow below. Existing `workspace.overview.hidden.v1` preferences still apply. Opening the queue indicator reveals a hidden work-queue panel, synchronises its checkbox and saves that display choice.
+
+`src/lib/overview.ts` derives counts from the current project and people records. Completed projects cannot be overdue. Due dates use the browser's local calendar, and a project due today is not overdue. The open-queue total counts categories with pending work, rather than adding records that could appear in several queues. Project and invitation links carry filters into their destination pages.
+
+`OperationalSnapshot.tsx` shows labelled fictional billing and shared-space examples. Comparison bars use their stated totals; the longer counting basis is available in native expandable details and remains in CSV exports. Replace those examples with aggregate endpoints scoped by the authenticated account's server-side permissions. Keep an unavailable response distinct from a valid zero, expose a retry action, and keep loading feedback beside the affected panel. Display preferences are not permission controls.
+
+No historical series is present. Add a line chart or period comparison only after your adapter supplies the corresponding historical records and date window. Keep chart labels, date basis and accessible text available without hover.
 
 `GroupedNavigation.tsx` keeps desktop sections in compact flyouts with normal links and Escape support. Smaller screens retain search navigation. Keep navigation groups and search entries in `config.ts` aligned with your backend permissions.
 
-`src/styles/workspace-current.css` layers these patterns over the original shared elements. The spring controller is documented in [MOTION.md](MOTION.md).
+`src/styles/workspace-current.css` contains the shared work desks and layered UI. `src/styles/overview-decision.css` contains the overview's metric and action layout. The spring controller is documented in [MOTION.md](MOTION.md).
 
 The CSV exporter quotes values and neutralises spreadsheet formula prefixes. Keep that behaviour when adapting exports to user-supplied data.
 
@@ -111,4 +117,4 @@ To switch from `HashRouter` to `BrowserRouter`, configure a server fallback to `
 
 ## 7. Verify your adaptation
 
-Build and type-check after your changes. Manually review light/dark modes, narrow/wide viewports, long labels, keyboard navigation, empty data and service failures. Search should open the correct page and scroll to a visible section heading. Verify focus returns to the opener after closing a dialog.
+Run `npm test` and `npm run build` after your changes. The isolated tests cover queue totals, date boundaries and completed-project exclusions without a server or credentials. Manually review light/dark modes, narrow/wide viewports, long labels, keyboard navigation, empty data and service failures. Search should open the correct page and scroll to a visible section heading. Verify focus returns to the opener after closing a dialog.

@@ -28,7 +28,9 @@ Use it for an internal tool, client portal, operations dashboard or your next pr
 
 - A fixed header, persistent desktop sidebar and anchored account/settings menu.
 - Compact work-area flyouts that keep a growing navigation rail manageable.
-- Current overview controls, work desks, actionable queues, scoped example summaries and CSV export.
+- Four key totals at the top, followed by actionable work queues and compact quick actions.
+- Overdue work first, with queue links that open the matching project or invitation filters.
+- Compact billing and space comparisons with expandable counting details, work desks and CSV export.
 - Per-browser overview visibility preferences, with a restore action.
 - Client navigation that changes the content area without refreshing the page.
 - Rounded search modal with Ctrl/Cmd + K, keyboard navigation and page/section results.
@@ -58,6 +60,7 @@ Open the local URL printed by Vite. No credentials or environment variables are 
 
 ```sh
 npm run check         # TypeScript checks
+npm test              # Queue counts, due-date boundaries and filter behavior
 npm run build         # TypeScript + production build
 npm run preview       # Serve the production build locally
 npm run format        # Format source and docs
@@ -117,6 +120,7 @@ src/
     tokens.css               Theme and layout foundations
     dashboard.css            Components and responsive layouts
     workspace-current.css    Current overview, work desks and layered UI
+    overview-decision.css    Metrics-first grid and responsive action panels
 ```
 
 ## Deploy
@@ -126,6 +130,8 @@ src/
 Routes use `HashRouter` by default (`/#/projects`), and Vite uses a relative asset base. This supports static subdirectory hosting without route rewrites. To use clean URLs, switch to `BrowserRouter` and configure your host to serve `index.html` for application paths. See [deployment details](docs/CUSTOMISATION.md#deployment).
 
 The included GitHub Pages workflow is manual. In a new repository, select **Settings → Pages → Source: GitHub Actions**, then run **Deploy demo to Pages** from Actions. The build workflow runs on pushes and pull requests.
+
+The overview uses current local records rather than invented trend percentages. A queue count describes one work category; records may overlap across queues. Billing and space figures remain explicitly labelled fictional examples. See the [overview adaptation guide](docs/CUSTOMISATION.md#current-overview-patterns) before connecting real data.
 
 ## Demo boundaries
 

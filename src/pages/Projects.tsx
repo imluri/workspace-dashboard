@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import {
   IconPlus,
   IconSearch,
@@ -24,18 +25,47 @@ import {
   StatusBadge,
 } from '../components/ui';
 import { ProjectDialog } from '../components/RecordDialogs';
+import { isProjectOverdue } from '../lib/overview';
+
+const statuses = ['All statuses', 'In progress', 'In review', 'Planned', 'Complete'];
 
 export function Projects() {
   const { data, updateProject, toast } = useWorkspace();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
-  const [status, setStatus] = useState('All statuses');
+  const requestedStatus = searchParams.get('status');
+  const status =
+    requestedStatus && statuses.includes(requestedStatus) ? requestedStatus : 'All statuses';
+  const overdueOnly = searchParams.get('overdue') === 'true';
+  const activeOnly = searchParams.get('active') === 'true';
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [createOpen, setCreateOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data.projects.find((project) => project.id === selectedId);
+  const updateFilter = (key: string, value: string | null) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value === null) next.delete(key);
+      else next.set(key, value);
+      return next;
+    });
+  };
+  const clearFilters = () => {
+    setQuery('');
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete('status');
+      next.delete('overdue');
+      next.delete('active');
+      return next;
+    });
+  };
+  const now = new Date();
   const projects = data.projects.filter(
     (project) =>
       (status === 'All statuses' || project.status === status) &&
+      (!activeOnly || project.status !== 'Complete') &&
+      (!overdueOnly || isProjectOverdue(project, now)) &&
       `${project.name} ${project.category} ${project.description} ${project.workspaceTeam || ''}`
         .toLowerCase()
         .includes(query.toLowerCase()),
@@ -107,12 +137,24 @@ export function Projects() {
           className="form-select filter-select"
           aria-label="Filter projects by status"
           value={status}
-          onChange={(event) => setStatus(event.target.value)}
+          onChange={(event) =>
+            updateFilter(
+              'status',
+              event.target.value === 'All statuses' ? null : event.target.value,
+            )
+          }
         >
-          {['All statuses', 'In progress', 'In review', 'Planned', 'Complete'].map((value) => (
+          {statuses.map((value) => (
             <option key={value}>{value}</option>
           ))}
         </select>
+        <Button
+          variant={overdueOnly ? 'primary' : 'secondary'}
+          aria-pressed={overdueOnly}
+          onClick={() => updateFilter('overdue', overdueOnly ? null : 'true')}
+        >
+          <IconCalendar size={17} /> Overdue only
+        </Button>
         <span className="results-count">{projects.length} projects</span>
         <div className="segmented-control" aria-label="Project view">
           <button
@@ -131,19 +173,29 @@ export function Projects() {
           </button>
         </div>
       </div>
+      {activeOnly && (
+        <p className="page-note" role="status">
+          Showing active projects. Completed projects are excluded.
+          <Button variant="ghost" onClick={() => updateFilter('active', null)}>
+            Show all projects
+          </Button>
+        </p>
+      )}
+      {overdueOnly && (
+        <p className="page-note" role="status">
+          Showing unfinished projects due before today.
+          <Button variant="ghost" onClick={() => updateFilter('overdue', null)}>
+            Show all due dates
+          </Button>
+        </p>
+      )}
       {!projects.length ? (
         <Card>
           <EmptyState
             title="No projects found"
             description="Try a different search, or start something new."
             action={
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setQuery('');
-                  setStatus('All statuses');
-                }}
-              >
+              <Button variant="secondary" onClick={clearFilters}>
                 Clear filters
               </Button>
             }
