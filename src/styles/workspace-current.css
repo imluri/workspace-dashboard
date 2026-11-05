@@ -69,9 +69,6 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
   cursor: pointer;
   list-style: none;
 }
-.overview-customize summary::after {
-  content: '⌄';
-}
 .overview-customize fieldset {
   position: absolute;
   right: 0;

@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { IconDownload, IconSearch, IconUserPlus, IconMail } from '@tabler/icons-react';
+import {
+  IconDownload,
+  IconSearch,
+  IconUserPlus,
+  IconMail,
+  IconArrowUpRight,
+} from '@tabler/icons-react';
 import { useWorkspace, downloadCsv } from '../store';
 import {
   Avatar,
@@ -175,7 +181,8 @@ export function People() {
                     </td>
                     <td data-label="Profile" className="text-end">
                       <Button variant="ghost" onClick={() => setSelectedId(person.id)}>
-                        View profile <span aria-hidden="true">↗</span>
+                        View profile{' '}
+                        <IconArrowUpRight size={16} aria-hidden="true" focusable="false" />
                       </Button>
                     </td>
                   </tr>

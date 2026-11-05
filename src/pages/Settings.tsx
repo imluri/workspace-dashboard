@@ -6,6 +6,7 @@ import {
   IconSun,
   IconRefresh,
   IconShieldCheck,
+  IconArrowUpRight,
 } from '@tabler/icons-react';
 import { useWorkspace } from '../store';
 import type { Preferences } from '../store';
@@ -127,6 +128,7 @@ export function Settings() {
                   >
                     <input
                       type="radio"
+                      data-choice-native
                       name="theme"
                       value={theme.value}
                       checked={form.theme === theme.value}
@@ -156,6 +158,7 @@ export function Settings() {
                   >
                     <input
                       type="radio"
+                      data-choice-native
                       name="accent"
                       value={accent}
                       checked={form.accent === accent}
@@ -241,7 +244,8 @@ export function Settings() {
               target="_blank"
               rel="noreferrer"
             >
-              Customisation guide ↗
+              Customisation guide{' '}
+              <IconArrowUpRight size={16} aria-hidden="true" focusable="false" />
             </a>
           </Card>
           <Card className="reset-card">

@@ -44,6 +44,7 @@ Use it for an internal tool, client portal, operations dashboard or your next pr
 - Velocity-preserving physical springs, subtle press feedback and layered native dialogs with reduced-motion support.
 - Inline team creation above a project form, preserving the parent draft and selecting the created team.
 - Responsive tables, tabs, accordions, switches, validation examples and cheerful pastel cards.
+- Consistent SVG action icons and theme-aware checkboxes, radios and switches, including mixed, disabled and keyboard-focus states.
 - A resizable, expandable guide panel with Enter-to-send and contextual section links.
 - Self-hosted Inter and Sora fonts, local persistence, reduced-motion support and a production build workflow.
 

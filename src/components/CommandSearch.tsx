@@ -1,6 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { IconArrowUpRight, IconSearch, IconCornerDownLeft } from '@tabler/icons-react';
+import {
+  IconArrowUpRight,
+  IconSearch,
+  IconCornerDownLeft,
+  IconArrowUp,
+  IconArrowDown,
+} from '@tabler/icons-react';
 import { searchEntries } from '../config';
 import { Dialog, EmptyState } from './ui';
 
@@ -113,8 +119,15 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
       </div>
       <div className="command-footer">
         <span>
-          <kbd>↑</kbd>
-          <kbd>↓</kbd> to explore
+          <kbd>
+            <IconArrowUp size={12} aria-hidden="true" focusable="false" />
+            <span className="visually-hidden">Arrow up</span>
+          </kbd>
+          <kbd>
+            <IconArrowDown size={12} aria-hidden="true" focusable="false" />
+            <span className="visually-hidden">Arrow down</span>
+          </kbd>{' '}
+          to explore
         </span>
         <span>
           <IconCornerDownLeft size={14} /> to open

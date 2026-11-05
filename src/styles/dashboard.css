@@ -1741,54 +1741,9 @@ textarea.form-control {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 25px;
+  min-height: 44px;
   font-size: 11px;
   color: var(--muted);
-}
-.form-check-input {
-  float: none !important;
-  margin: 0 !important;
-  width: 17px;
-  height: 17px;
-  background-color: var(--surface);
-  border: 1px solid var(--edge-strong);
-  accent-color: var(--accent);
-  flex-shrink: 0;
-}
-.form-check-input:checked {
-  background-color: var(--accent);
-  border-color: var(--accent);
-}
-.form-check-input:focus {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
-  border-color: var(--accent);
-}
-.switch-input {
-  width: 36px;
-  height: 21px;
-  border-radius: 999px;
-  appearance: none;
-  position: relative;
-  background: var(--edge-strong);
-  cursor: pointer;
-}
-.switch-input::after {
-  content: '';
-  display: block;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: white;
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  transition: transform 0.15s;
-}
-.switch-input:checked {
-  background: var(--accent);
-}
-.switch-input:checked::after {
-  transform: translateX(15px);
 }
 .preference-row {
   display: flex;

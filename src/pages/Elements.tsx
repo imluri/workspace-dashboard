@@ -41,7 +41,11 @@ export function Elements() {
   const [tab, setTab] = useState('Overview');
   const [enabled, setEnabled] = useState(true);
   const [range, setRange] = useState(60);
+  const mixedCheckbox = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (mixedCheckbox.current) mixedCheckbox.current.indeterminate = true;
+  }, []);
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -194,7 +198,10 @@ export function Elements() {
               </Field>
             </div>
             <p className="field-hint">
-              Need a team first? <Link to="/people">Add a teammate ↗</Link>
+              Need a team first?{' '}
+              <Link to="/people">
+                Add a teammate <IconArrowUpRight size={15} aria-hidden="true" focusable="false" />
+              </Link>
             </p>
             <Field label="Notes" htmlFor="example-notes" optional>
               <textarea
@@ -224,8 +231,16 @@ export function Elements() {
                 <span>Ready to begin</span>
               </label>
               <label className="form-check">
+                <input ref={mixedCheckbox} type="checkbox" className="form-check-input" />
+                <span>Mixed selection</span>
+              </label>
+              <label className="form-check">
                 <input type="checkbox" className="form-check-input" disabled />
                 <span>Disabled option</span>
+              </label>
+              <label className="form-check">
+                <input type="checkbox" className="form-check-input" defaultChecked disabled />
+                <span>Disabled selection</span>
               </label>
             </div>
             <Button type="submit">
@@ -254,6 +269,19 @@ export function Elements() {
               onChange={(event) => setEnabled(event.target.checked)}
             />
           </label>
+          <label className="preference-row">
+            <span>
+              <strong>Required service notices</strong>
+              <small>Disabled switch example.</small>
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              className="form-check-input switch-input"
+              defaultChecked
+              disabled
+            />
+          </label>
           <fieldset className="radio-group">
             <legend>Project visibility</legend>
             <label className="form-check">
@@ -263,6 +291,10 @@ export function Elements() {
             <label className="form-check">
               <input className="form-check-input" type="radio" name="visibility" />
               <span>Only invited members</span>
+            </label>
+            <label className="form-check">
+              <input className="form-check-input" type="radio" name="visibility" disabled />
+              <span>Public link (unavailable)</span>
             </label>
           </fieldset>
           <Field label={`Progress · ${range}%`} htmlFor="example-range">

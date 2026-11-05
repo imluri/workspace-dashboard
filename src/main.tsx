@@ -9,6 +9,7 @@ import '@tabler/core/dist/css/tabler.min.css';
 import './styles/tokens.css';
 import './styles/dashboard.css';
 import './styles/workspace-current.css';
+import './styles/choice-controls.css';
 import { App } from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

@@ -8,6 +8,7 @@ import {
   IconDownload,
   IconFolder,
   IconCalendar,
+  IconArrowUpRight,
 } from '@tabler/icons-react';
 import { useWorkspace, downloadCsv } from '../store';
 import type { Project, ProjectStatus } from '../data';
@@ -234,7 +235,7 @@ export function Projects() {
                 </span>
               </div>
               <button className="card-open-link" onClick={() => openProject(project)}>
-                Open project <span aria-hidden="true">↗</span>
+                Open project <IconArrowUpRight size={16} aria-hidden="true" focusable="false" />
               </button>
             </Card>
           ))}

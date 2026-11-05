@@ -10,6 +10,8 @@ import {
   IconPalette,
   IconDownload,
   IconArrowRight,
+  IconArrowDown,
+  IconChevronDown,
   IconCheck,
   IconCalendar,
   IconRefresh,
@@ -252,6 +254,7 @@ export function Overview() {
               >
                 <summary>
                   <IconAdjustments size={16} /> View options
+                  <IconChevronDown size={14} aria-hidden="true" focusable="false" />
                 </summary>
                 <fieldset data-motion-panel>
                   <legend>Show on this browser</legend>
@@ -388,7 +391,7 @@ export function Overview() {
               <details className="decision-clear-queues">
                 <summary>
                   {clearQueues.length} {clearQueues.length === 1 ? 'queue clear' : 'queues clear'}{' '}
-                  <span aria-hidden="true">⌄</span>
+                  <IconChevronDown size={16} aria-hidden="true" focusable="false" />
                 </summary>
                 <ul>
                   {clearQueues.map((queue) => (
@@ -509,7 +512,10 @@ export function Overview() {
               </ul>
               <details className="desk-more">
                 <summary>
-                  More tools <span>1 ↓</span>
+                  More tools{' '}
+                  <span>
+                    1 <IconArrowDown size={14} aria-hidden="true" focusable="false" />
+                  </span>
                 </summary>
                 <ul className="desk-links">
                   <li>

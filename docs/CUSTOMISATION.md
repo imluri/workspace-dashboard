@@ -41,6 +41,14 @@ The Tabler stylesheet is imported once in `main.tsx`, followed by the tokens and
 
 Inter and Sora are bundled through Fontsource. No third-party font request is needed at runtime. If replacing a font, keep its licence with the distribution.
 
+### Icons and choice controls
+
+Use the existing `@tabler/icons-react` SVG components for action icons. Keep decorative icons `aria-hidden="true"` and `focusable="false"`; give icon-only buttons an accessible name. Do not use text glyphs for arrows, checks or other controls. Keyboard hints may contain SVGs inside `kbd` with visually hidden key names.
+
+`src/styles/choice-controls.css`, imported after the application styles, gives native checkboxes, radios and checkbox switches a shared appearance. Visible controls have 20px boxes or 42×24px switch tracks and labels with at least 44px targets. Colours follow the current theme and accent, including brighter selections in dark mode. Required validation, disabled fieldsets and native keyboard behaviour remain intact. A checkbox's mixed state uses its native `indeterminate` property, and switches use `type="checkbox" role="switch"`.
+
+The Elements page includes checked, unchecked, mixed and disabled examples. Keep a native input rather than recreating its interaction with a clickable `div`. Add `data-choice-native` when a segmented selector or third-party widget owns its appearance; the Settings theme and accent cards use this opt-out. Reduced-motion preferences disable transitions, and Windows contrast themes use native controls. Override the `--choice-*` tokens to adapt the controls without changing the application palette.
+
 ## 3. Responsive behaviour
 
 - Desktop: fixed header, 242px rail, scrollable navigation and anchored account footer.
