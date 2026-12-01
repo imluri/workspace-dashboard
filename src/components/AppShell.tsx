@@ -1,21 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import {
-  IconArrowUpRight,
-  IconBell,
+  IconActivity,
   IconChevronDown,
   IconCommand,
-  IconHelpCircle,
   IconMoon,
   IconSearch,
   IconSettings,
   IconSun,
-  IconCheck,
   IconExternalLink,
 } from '@tabler/icons-react';
 import { dashboardConfig } from '../config';
 import { useWorkspace } from '../store';
-import { Avatar, Badge, IconButton, ToastRegion } from './ui';
+import { Avatar, IconButton, ToastRegion } from './ui';
 import { CommandSearch } from './CommandSearch';
 import { GuidePanel } from './GuidePanel';
 import { GroupedNavigation } from './GroupedNavigation';
@@ -110,15 +107,11 @@ export function AppShell() {
       <header className="app-header">
         <Link to="/" className="brand" aria-label={`${dashboardConfig.name} home`}>
           <BrandMark />
-          <span>
-            {dashboardConfig.name}
-            <span className="brand-dot">.</span>
-          </span>
+          <span>{dashboardConfig.name}</span>
         </Link>
         <div className="header-workspace">
-          <span className="workspace-live-dot" />
-          {preferences.workspace}
-          <Badge tone="neutral">Demo</Badge>
+          <span className="workspace-name">{preferences.workspace}</span>
+          <span className="demo-label">Local demo</span>
         </div>
         <div className="header-actions">
           <Link
@@ -127,8 +120,7 @@ export function AppShell() {
             aria-label="View activity"
             title="View activity"
           >
-            <IconBell size={20} />
-            <span className="notification-dot" />
+            <IconActivity size={20} />
           </Link>
           <IconButton label="Toggle light or dark appearance" onClick={toggleTheme}>
             <IconSun className="show-in-dark" size={20} />
@@ -149,25 +141,10 @@ export function AppShell() {
         </button>
         <nav className="sidebar-scroll">
           <GroupedNavigation onOpen={() => setAccountOpen(false)} />
-          <div className="sidebar-note">
-            <span className="note-icon">
-              <IconHelpCircle size={18} />
-            </span>
-            <strong>A place for your next idea</strong>
-            <p>
-              Start with the essentials.
-              <br />
-              Make the rest your own.
-            </p>
-            <Link to="/elements">
-              Explore the elements <IconArrowUpRight size={15} />
-            </Link>
-          </div>
         </nav>
         <div className="account-area" ref={accountRef}>
           {accountOpen && (
             <div className="account-menu">
-              <p className="menu-label">Your demo workspace</p>
               <Link to="/settings">
                 <IconSettings size={17} />
                 Profile & preferences
@@ -185,10 +162,7 @@ export function AppShell() {
                 <IconExternalLink size={17} />
                 View source on GitHub
               </a>
-              <div className="menu-caption">
-                <IconCheck size={14} />
-                Everything stays in this browser
-              </div>
+              <p className="menu-caption">Changes are saved in this browser.</p>
             </div>
           )}
           <button
@@ -200,7 +174,6 @@ export function AppShell() {
             <Avatar name={preferences.name} />
             <span>
               <strong>{preferences.name}</strong>
-              <small>Demo administrator</small>
             </span>
             <IconChevronDown size={15} />
           </button>
@@ -217,30 +190,23 @@ export function AppShell() {
       <div className="mobile-search-bar">
         <button className="search-trigger" onClick={() => setSearchOpen(true)}>
           <IconSearch size={19} />
-          <span>Search pages & features</span>
-          <span className="mobile-search-hint">
-            Explore <IconArrowUpRight size={15} />
-          </span>
+          <span>Search workspace</span>
         </button>
       </div>
       <main id="main-content" className="main-content" tabIndex={-1}>
         <div className="content-container">
           <div className="breadcrumb-row">
             <nav aria-label="Breadcrumb">
-              <Link to="/">Workspace</Link>
-              <span>/</span>
+              <Link to="/">Home</Link>
+              <span aria-hidden="true">/</span>
               <span aria-current="page">{title}</span>
             </nav>
-            <span className="local-demo">
-              <span />
-              Local demo workspace
-            </span>
+            <span className="mobile-demo-label demo-label">Local demo</span>
           </div>
           <Outlet />
           <footer className="page-footer">
-            <span>Made for your next idea.</span>
             <a href={dashboardConfig.repository} target="_blank" rel="noreferrer">
-              Workspace is open source <IconArrowUpRight size={14} />
+              Source on GitHub <IconExternalLink aria-hidden="true" size={14} />
             </a>
           </footer>
         </div>

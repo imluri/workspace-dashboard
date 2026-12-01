@@ -1,84 +1,35 @@
-/* Current records and next actions share a 12-column grid and an 8px spacing scale. */
 .decision-overview {
+  display: grid;
+  gap: 28px;
   min-width: 0;
 }
 .decision-overview [hidden] {
   display: none !important;
 }
-.decision-overview :is(a, button, summary):focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 4px;
-}
-.decision-overview .page-heading,
-.decision-overview .page-heading:has(.date-chip) {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-direction: row;
-  gap: 24px;
-  margin-bottom: 24px;
-}
-.decision-overview .page-heading > :first-child {
-  min-width: 0;
+.decision-overview .page-heading {
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 16px;
+  margin: 0;
 }
 .decision-overview .page-heading h1 {
   font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-.decision-overview .page-heading .eyebrow {
-  margin-bottom: 8px;
-}
-.decision-overview .page-description {
-  margin-top: 8px;
-  font-size: 12px;
-  line-height: 1.6;
-}
-.decision-overview .page-heading .page-actions,
-.decision-overview .page-heading:has(.date-chip) .page-actions {
-  display: flex;
-  min-width: 0;
-  flex-shrink: 0;
-}
-.decision-header-meta {
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-}
-.decision-overview .date-chip {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 11px;
-}
-.decision-overview .decision-controls {
-  justify-content: flex-end;
-  gap: 8px;
-  margin: 0;
-}
-.decision-overview .decision-controls > span {
-  margin: 0;
-  font-size: 10px;
-}
-.decision-overview .decision-controls .btn {
-  gap: 8px;
-  min-height: 40px;
-  font-size: 11px;
 }
 .decision-overview .overview-customize summary {
+  min-height: 44px;
   gap: 8px;
-  min-height: 40px;
   padding: 8px 12px;
 }
-.decision-overview .overview-customize summary::-webkit-details-marker {
+.decision-overview .overview-customize summary::-webkit-details-marker,
+.decision-clear-queues summary::-webkit-details-marker {
   display: none;
 }
 .decision-overview .overview-customize fieldset {
+  inset-inline: auto 0;
   width: min(280px, calc(100vw - 48px));
-  max-height: min(640px, 75dvh);
+  max-height: 75dvh;
   overflow-y: auto;
-  inset-inline-start: auto;
-  inset-inline-end: 0;
   padding: 16px;
 }
 .decision-overview .overview-customize label {
@@ -86,389 +37,207 @@
   gap: 8px;
 }
 .decision-overview .overview-customize .btn {
-  width: 100%;
   justify-content: center;
+  width: 100%;
+  min-height: 44px;
   margin-top: 8px;
 }
 .decision-overview .overview-customize .decision-download {
   justify-content: flex-start;
   color: var(--link);
 }
-.decision-overview .section-heading {
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.decision-overview .section-heading h2 {
+.decision-overview h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
-.decision-overview .section-heading .text-muted {
-  font-size: 11px;
-}
-.decision-summary {
-  margin-bottom: 24px;
+.decision-overview .section-heading {
+  margin-bottom: 12px;
 }
 .decision-metrics {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
-}
-.decision-metric {
-  grid-column: span 3;
-  min-width: 0;
-  padding: 24px;
   border: 1px solid var(--edge);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
 }
-.decision-metric--primary {
-  background: color-mix(in srgb, var(--link) 5%, var(--surface));
+.decision-metric {
+  min-width: 0;
+  padding: 8px 20px 16px;
 }
-.decision-metric dt {
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 400;
+.decision-metric + .decision-metric {
+  border-inline-start: 1px solid var(--edge);
 }
 .decision-metric dt :is(a, button) {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: var(--ink);
   font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
   text-align: start;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
-.decision-metric dt :is(a, button):hover {
+.decision-metric dt :is(a, button):hover,
+.decision-metric--primary .decision-metric-value {
   color: var(--link);
 }
-.decision-metric dt svg {
-  flex: none;
-  margin-top: 2px;
-}
-.decision-metric .decision-metric-value {
-  margin: 16px 0 8px;
-  color: var(--ink);
-  font: 600 clamp(28px, 3vw, 36px)/1.1 var(--font-heading);
-  letter-spacing: -1px;
+.decision-metric-value {
+  margin: 4px 0 0;
+  font: 600 clamp(24px, 3vw, 34px)/1.2 var(--font-heading);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-}
-.decision-metric .decision-metric-note {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--muted);
 }
 .decision-primary-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
-  margin-bottom: 24px;
 }
-.decision-queue-section {
-  grid-column: span 8;
-  min-width: 0;
+.decision-primary-grid:has(> [hidden]) {
+  grid-template-columns: minmax(0, 1fr);
 }
-.decision-side {
-  grid-column: span 4;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  min-width: 0;
+.decision-primary-grid h2 {
+  margin-bottom: 12px;
 }
-.decision-primary-grid--without-queues .decision-side {
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.decision-pending-queues,
+.decision-clear-queues ul,
+.decision-work-area-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.decision-overview :is(.decision-attention, .decision-shortcuts, .decision-account) {
-  padding: 24px;
-  border-radius: 16px;
-}
-.decision-overview .decision-attention .section-heading {
-  margin-bottom: 8px;
-}
-.decision-overview .decision-attention .eyebrow {
-  margin: 0 0 8px;
-  font-size: 10px;
-}
-.decision-section-note {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 8px 0 0;
-}
-.decision-pending-queues {
-  margin-top: 16px;
-}
-.decision-overview .queue-step {
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--edge);
-  border-bottom: 0;
-}
-.decision-overview .queue-step > span:nth-child(2) {
-  min-width: 0;
-}
-.decision-overview .queue-step strong {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-.decision-overview .queue-step small {
-  margin-top: 8px;
-  font-size: 11px;
-  line-height: 1.6;
-}
-.decision-overview .queue-step > svg {
-  flex: none;
-  color: var(--faint);
-}
-.decision-overview .queue-step:hover strong {
-  color: var(--link);
-}
-.decision-overview .queue-count {
-  flex: none;
-  width: auto;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 4px;
-  color: var(--link);
-  background: color-mix(in srgb, var(--link) 8%, var(--surface));
-  font-size: 14px;
-}
-.decision-overview .decision-queue--overdue .queue-count {
-  color: var(--amber);
-  background: color-mix(in srgb, var(--amber) 10%, var(--surface));
-}
-.decision-queue-basis {
-  margin: 16px 0 0;
-  font-size: 10px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.decision-queues-clear {
-  display: flex;
-  gap: 16px;
-  padding: 24px 0;
-}
-.decision-queues-clear > span {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: var(--link);
-  background: color-mix(in srgb, var(--link) 10%, var(--surface));
-}
-.decision-queues-clear strong {
-  font-size: 14px;
-}
-.decision-queues-clear p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
+.decision-pending-queues li,
 .decision-clear-queues {
   border-top: 1px solid var(--edge);
 }
-.decision-clear-queues summary {
+.decision-queue-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.decision-queue-label {
+  color: var(--link);
+  font-weight: 600;
+}
+.decision-queue-link:hover .decision-queue-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.decision-queue-link strong {
+  font-variant-numeric: tabular-nums;
+}
+.decision-overdue {
+  color: var(--danger);
+}
+.decision-queue-link small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.decision-queues-clear,
+.decision-queue-basis {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.decision-queues-clear {
+  margin-bottom: 12px;
+}
+.decision-clear-queues summary,
+.decision-clear-queues a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   min-height: 44px;
   color: var(--link);
-  font-size: 12px;
+  font-size: 13px;
+}
+.decision-clear-queues summary {
+  justify-content: space-between;
+  gap: 8px;
   list-style: none;
   cursor: pointer;
 }
-.decision-clear-queues summary::-webkit-details-marker {
-  display: none;
+.decision-clear-queues[open] summary svg {
+  transform: rotate(180deg);
 }
-.decision-clear-queues ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.decision-clear-queues a,
-.decision-clear-queues a > span:last-child {
+.decision-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
 }
-.decision-clear-queues a {
+.decision-actions .btn {
   min-height: 44px;
-  font-size: 12px;
-  color: var(--muted);
 }
-.decision-overview .decision-shortcuts .quick-grid {
-  grid-template-columns: 1fr;
-  gap: 0;
-  margin: 0;
+.decision-work-area-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 12px;
 }
-.decision-overview .decision-shortcuts .quick-action {
-  flex-wrap: nowrap;
-  gap: 12px;
-  min-height: 56px;
-  padding: 12px 0;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  box-shadow: none;
-}
-.decision-overview .decision-shortcuts .quick-action + .quick-action {
+.decision-work-area-links > div {
+  padding-top: 12px;
   border-top: 1px solid var(--edge);
 }
-.decision-overview .decision-shortcuts .quick-action small {
-  display: none;
-}
-.decision-overview .decision-shortcuts .quick-arrow {
-  display: block;
-  flex: none;
-}
-.decision-overview .decision-shortcuts .action-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-.decision-account .section-heading {
-  margin-bottom: 16px;
-}
-.decision-account p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-.decision-account .decision-account-name {
-  color: var(--ink);
+.decision-work-area-links h3 {
+  margin: 0;
   font-size: 13px;
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
-.decision-account-link {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 16px;
-  margin-top: 16px;
-  border-top: 1px solid var(--edge);
+.decision-work-area-links a,
+.decision-overview :is(.projects-preview, .activity-preview) .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--link);
-  font-size: 12px;
+  font-size: 13px;
+  text-underline-offset: 3px;
 }
-.decision-work-areas {
-  margin: 24px 0;
-}
-.decision-overview .work-area-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.decision-overview .desk-card {
-  height: 100%;
-  padding: 24px;
-  border-radius: 16px;
-}
-.decision-overview .desk-card > header {
-  margin-bottom: 16px;
-}
-.decision-overview :is(.projects-preview, .activity-preview) {
-  margin-top: 24px;
-}
-.decision-overview .empty-state {
-  margin-top: 24px;
+.decision-overview .operational-snapshot {
+  margin: 0;
 }
 #attention-heading {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 112px;
 }
-@media (min-width: 1600px) {
-  .decision-overview .work-area-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-@media (max-width: 1100px) {
-  .decision-overview .page-heading,
-  .decision-overview .page-heading:has(.date-chip) {
-    flex-direction: column;
-    gap: 16px;
-  }
-  .decision-header-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    width: 100%;
-  }
-  .decision-overview .page-heading .page-actions {
-    width: 100%;
-  }
-}
-@media (max-width: 1000px) {
-  .decision-queue-section,
-  .decision-side {
-    grid-column: 1 / -1;
-  }
-  .decision-side {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 1050px) {
+  .decision-primary-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
-  .decision-overview .section-heading {
-    flex-wrap: wrap;
-    gap: 8px;
+  .decision-overview {
+    gap: 24px;
   }
-  .decision-overview .decision-controls {
-    position: relative;
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .decision-overview .overview-customize {
-    position: static;
-  }
-  .decision-overview .decision-updated {
-    flex-basis: 100%;
+  .decision-overview .page-heading .page-actions {
+    flex-shrink: 0;
+    width: auto;
   }
   .decision-metrics {
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .decision-metric {
-    grid-column: span 6;
-    padding: 16px;
+    padding: 4px 14px 12px;
   }
-  .decision-metric .decision-metric-value {
-    font-size: 28px;
+  .decision-metric:nth-child(3) {
+    border-inline-start: 0;
   }
-  .decision-metric .decision-metric-note {
-    font-size: 10px;
+  .decision-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--edge);
   }
-  .decision-side,
-  .decision-primary-grid--without-queues .decision-side,
-  .decision-overview .work-area-grid {
-    grid-template-columns: 1fr;
-  }
-  .decision-overview :is(.decision-attention, .decision-shortcuts, .decision-account, .desk-card) {
-    padding: 16px;
-  }
-  .decision-overview .queue-step {
-    gap: 12px;
-  }
-  .decision-overview .queue-step strong {
-    font-size: 12px;
-  }
-  .decision-overview .overview-customize fieldset {
-    position: absolute;
-    inset-inline-start: auto;
-    inset-inline-end: 0;
+  .decision-work-area-links {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

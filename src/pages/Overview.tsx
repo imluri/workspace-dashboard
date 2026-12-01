@@ -1,20 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import {
-  IconArrowUpRight,
   IconPlus,
   IconUserPlus,
-  IconFolder,
-  IconUsers,
-  IconChartBar,
-  IconPalette,
   IconDownload,
-  IconArrowRight,
-  IconArrowDown,
   IconChevronDown,
-  IconCheck,
-  IconCalendar,
-  IconRefresh,
   IconAdjustments,
 } from '@tabler/icons-react';
 import { useWorkspace, downloadCsv } from '../store';
@@ -37,7 +27,7 @@ import '../styles/overview-decision.css';
 
 const sections = {
   shortcuts: 'Quick actions',
-  analytics: 'Operational summaries',
+  analytics: 'Example reports',
   desks: 'Work areas',
   overview: 'At a glance',
   queues: 'Work queues',
@@ -45,6 +35,35 @@ const sections = {
   activity: 'Recent activity',
 };
 type Section = keyof typeof sections;
+
+const areas = [
+  {
+    title: 'Projects and delivery',
+    links: [
+      { label: 'Projects', to: '/projects' },
+      { label: 'Activity', to: '/activity' },
+    ],
+  },
+  {
+    title: 'People and settings',
+    links: [
+      { label: 'People', to: '/people' },
+      { label: 'Settings', to: '/settings' },
+      { label: 'Appearance', to: '/settings?section=appearance' },
+    ],
+  },
+  {
+    title: 'Interface examples',
+    links: [
+      { label: 'Elements', to: '/elements' },
+      { label: 'Forms', to: '/elements?section=forms' },
+      { label: 'Tables', to: '/elements?section=tables' },
+      { label: 'Buttons', to: '/elements?section=buttons' },
+      { label: 'Dialogs and feedback', to: '/elements?section=feedback' },
+    ],
+  },
+];
+
 function readHidden(): Section[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem('workspace.overview.hidden.v1') || '[]');
@@ -63,16 +82,29 @@ function readHidden(): Section[] {
 }
 
 export function Overview() {
-  const { data, preferences, toast } = useWorkspace();
+  const { data, toast } = useWorkspace();
   const [projectOpen, setProjectOpen] = useState(false);
   const [personOpen, setPersonOpen] = useState(false);
   const [hidden, setHidden] = useState(readHidden);
-  const [updatedAt, setUpdatedAt] = useState(() => new Date());
-  const [refreshed, setRefreshed] = useState(false);
+  const [today, setToday] = useState(() => new Date());
   const [queueJump, setQueueJump] = useState(0);
   useEffect(() => {
     revealPortalElements();
   }, [hidden]);
+  useEffect(() => {
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const updateDate = () => {
+      const current = new Date();
+      if (current.toDateString() !== today.toDateString()) setToday(current);
+    };
+    const timer = window.setTimeout(updateDate, midnight.getTime() - now.getTime());
+    window.addEventListener('focus', updateDate);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', updateDate);
+    };
+  }, [today]);
   useEffect(() => {
     if (!queueJump) return;
     const frame = requestAnimationFrame(() => {
@@ -88,6 +120,7 @@ export function Overview() {
   const { active, complete, review, invited, overdue, openQueueCount, queues } = buildOverview(
     data.projects,
     data.people,
+    today,
   );
   const pendingQueues = queues.filter((queue) => queue.count > 0);
   const clearQueues = queues.filter((queue) => queue.count === 0);
@@ -134,157 +167,49 @@ export function Overview() {
     ]);
     toast('Overview CSV downloaded. Display preferences do not change the export.');
   };
-  const actions = [
-    {
-      label: 'New project',
-      sub: 'Create without leaving this page',
-      icon: IconPlus,
-      tone: 'teal',
-      action: () => setProjectOpen(true),
-    },
-    {
-      label: 'Add teammate',
-      sub: 'Prepare a demo invitation',
-      icon: IconUserPlus,
-      tone: 'violet',
-      action: () => setPersonOpen(true),
-    },
-    {
-      label: 'View activity',
-      sub: 'Catch up with your workspace',
-      icon: IconChartBar,
-      tone: 'blue',
-      to: '/activity',
-    },
-    {
-      label: 'Explore elements',
-      sub: 'Forms, tables and layered dialogs',
-      icon: IconPalette,
-      tone: 'rose',
-      to: '/elements',
-    },
-  ];
-  const areas = [
-    {
-      title: 'Projects & delivery',
-      description: 'Plan work, track progress and manage delivery.',
-      icon: IconFolder,
-      tone: 'teal',
-      links: [
-        { label: 'Project register', to: '/projects' },
-        { label: 'Delivery activity', to: '/activity' },
-        { label: 'Project table elements', to: '/elements?section=tables' },
-      ],
-    },
-    {
-      title: 'People & workspace',
-      description: 'Teammates, invitations and local preferences.',
-      icon: IconUsers,
-      tone: 'violet',
-      links: [
-        { label: 'Team directory', to: '/people' },
-        { label: 'Workspace preferences', to: '/settings' },
-        { label: 'Appearance', to: '/settings?section=appearance' },
-      ],
-    },
-    {
-      title: 'Reports & insights',
-      description: 'A clear view of current work and activity.',
-      icon: IconChartBar,
-      tone: 'blue',
-      links: [
-        { label: 'Activity timeline', to: '/activity' },
-        { label: 'Projects in motion', to: '/projects' },
-        { label: 'Feedback elements', to: '/elements?section=feedback' },
-      ],
-    },
-    {
-      title: 'Your building blocks',
-      description: 'Reusable elements for the next business.',
-      icon: IconPalette,
-      tone: 'rose',
-      links: [
-        { label: 'Interface elements', to: '/elements' },
-        { label: 'Forms & inputs', to: '/elements?section=forms' },
-        { label: 'Buttons & actions', to: '/elements?section=buttons' },
-      ],
-    },
-  ];
   return (
     <div className="decision-overview">
       <PageHeading
-        eyebrow="Your workspace"
-        title={`Hello, ${preferences.name.trim().split(/\s+/)[0] || 'there'}.`}
-        description="Your next steps and current work, saved in this browser."
+        title="Overview"
         actions={
-          <div className="decision-header-meta">
-            <div className="date-chip">
-              <IconCalendar size={16} />
-              {new Intl.DateTimeFormat('en', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-              }).format(new Date())}
-            </div>
-            <div className="overview-controls decision-controls">
-              <span className="decision-updated">
-                Updated{' '}
-                <time dateTime={updatedAt.toISOString()}>
-                  {updatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </time>
-              </span>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setUpdatedAt(new Date());
-                  setRefreshed(true);
-                  toast('Overview reflects the current local demo records.', 'info');
-                }}
-              >
-                <IconRefresh size={16} /> Refresh
-                {refreshed && <IconCheck size={16} aria-label="Updated" />}
+          <details
+            className="overview-customize"
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape') return;
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector('summary')?.focus();
+            }}
+          >
+            <summary>
+              <IconAdjustments size={16} /> View options
+              <IconChevronDown size={14} aria-hidden="true" focusable="false" />
+            </summary>
+            <fieldset data-motion-panel>
+              <legend>Show on this browser</legend>
+              {Object.entries(sections).map(([key, label]) => (
+                <label key={key}>
+                  <input
+                    type="checkbox"
+                    checked={show(key as Section)}
+                    onChange={(event) =>
+                      customize(
+                        event.target.checked
+                          ? hidden.filter((item) => item !== key)
+                          : [...hidden, key as Section],
+                      )
+                    }
+                  />
+                  {label}
+                </label>
+              ))}
+              <Button variant="secondary" onClick={() => customize([])}>
+                Restore all sections
               </Button>
-              <details
-                className="overview-customize"
-                onKeyDown={(event) => {
-                  if (event.key !== 'Escape') return;
-                  event.currentTarget.open = false;
-                  event.currentTarget.querySelector('summary')?.focus();
-                }}
-              >
-                <summary>
-                  <IconAdjustments size={16} /> View options
-                  <IconChevronDown size={14} aria-hidden="true" focusable="false" />
-                </summary>
-                <fieldset data-motion-panel>
-                  <legend>Show on this browser</legend>
-                  {Object.entries(sections).map(([key, label]) => (
-                    <label key={key}>
-                      <input
-                        type="checkbox"
-                        checked={show(key as Section)}
-                        onChange={(event) =>
-                          customize(
-                            event.target.checked
-                              ? hidden.filter((item) => item !== key)
-                              : [...hidden, key as Section],
-                          )
-                        }
-                      />
-                      {label}
-                    </label>
-                  ))}
-                  <Button variant="secondary" onClick={() => customize([])}>
-                    Restore all sections
-                  </Button>
-                  <Button className="decision-download" variant="ghost" onClick={exportOverview}>
-                    <IconDownload size={16} /> Download overview CSV
-                  </Button>
-                  <p>Display preferences only. They do not grant access or change exports.</p>
-                </fieldset>
-              </details>
-            </div>
-          </div>
+              <Button className="decision-download" variant="ghost" onClick={exportOverview}>
+                <IconDownload size={16} /> Download overview CSV
+              </Button>
+            </fieldset>
+          </details>
         }
       />
 
@@ -295,253 +220,125 @@ export function Overview() {
       >
         <div className="section-heading">
           <h2 id="overview-heading">At a glance</h2>
-          <span className="text-muted">Current local demo records</span>
         </div>
         <dl className="decision-metrics">
           <div className="decision-metric decision-metric--primary" data-motion-enter>
             <dt>
-              <button type="button" onClick={openQueues} aria-controls="attention-heading">
-                Open work queues <IconArrowUpRight size={16} />
+              <button type="button" onClick={openQueues} aria-controls="work-queues">
+                Open work queues
               </button>
             </dt>
             <dd className="decision-metric-value">{openQueueCount}</dd>
-            <dd className="decision-metric-note">Queues with pending work, not a task total</dd>
           </div>
           <div className="decision-metric" data-motion-enter>
             <dt>
-              <Link to="/projects?active=true">
-                Active projects <IconArrowUpRight size={16} />
-              </Link>
+              <Link to="/projects?active=true">Active projects</Link>
             </dt>
             <dd className="decision-metric-value">{active}</dd>
-            <dd className="decision-metric-note">Excludes projects marked Complete</dd>
           </div>
           <div className="decision-metric" data-motion-enter>
             <dt>
-              <Link to="/people">
-                Team members <IconArrowUpRight size={16} />
-              </Link>
+              <Link to="/people">People</Link>
             </dt>
             <dd className="decision-metric-value">{data.people.length}</dd>
-            <dd className="decision-metric-note">Includes local invitation records</dd>
           </div>
           <div className="decision-metric" data-motion-enter>
             <dt>
-              <Link to="/projects?status=In%20review">
-                Projects in review <IconArrowUpRight size={16} />
-              </Link>
+              <Link to="/projects?status=In%20review">Projects in review</Link>
             </dt>
             <dd className="decision-metric-value">{review}</dd>
-            <dd className="decision-metric-note">Currently marked In review</dd>
           </div>
         </dl>
       </section>
 
-      <div
-        className={`decision-primary-grid ${!show('queues') ? 'decision-primary-grid--without-queues' : ''}`}
-      >
+      <div className="decision-primary-grid" hidden={!show('queues') && !show('shortcuts')}>
         <section
-          className="decision-queue-section"
+          className="decision-attention"
+          id="work-queues"
           hidden={!show('queues')}
           aria-labelledby="attention-heading"
         >
-          <Card className="attention-card decision-attention">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">Your next step</p>
-                <h2 id="attention-heading" tabIndex={-1}>
-                  Needs attention
-                </h2>
-              </div>
-              <Badge tone="neutral">
-                {openQueueCount} open {openQueueCount === 1 ? 'queue' : 'queues'}
-              </Badge>
-            </div>
-            <p className="decision-section-note">
-              Open a queue to review its records and take the next action.
-            </p>
-            <div className="decision-pending-queues">
+          <h2 id="attention-heading" tabIndex={-1}>
+            Needs attention
+          </h2>
+          {pendingQueues.length ? (
+            <ul className="decision-pending-queues">
               {pendingQueues.map((queue) => (
-                <Link
-                  className={`queue-step ${queue.id === 'overdue' ? 'decision-queue--overdue' : ''}`}
-                  to={queue.to}
-                  key={queue.id}
-                >
-                  <span className="queue-count">{queue.count}</span>
-                  <span>
-                    <strong>{queue.label}</strong>
+                <li key={queue.id}>
+                  <Link className="decision-queue-link" to={queue.to}>
+                    <span className="decision-queue-label">{queue.label}</span>
+                    <strong className={queue.id === 'overdue' ? 'decision-overdue' : undefined}>
+                      {queue.count}
+                    </strong>
                     <small>{queue.note}</small>
-                  </span>
-                  <IconArrowRight size={16} />
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
-            {openQueueCount === 0 && (
-              <div className="decision-queues-clear" role="status">
-                <span>
-                  <IconCheck size={20} />
-                </span>
-                <div>
-                  <strong>You’re up to date</strong>
-                  <p>All demo work queues are clear.</p>
-                </div>
-              </div>
-            )}
-            {clearQueues.length > 0 && (
-              <details className="decision-clear-queues">
-                <summary>
-                  {clearQueues.length} {clearQueues.length === 1 ? 'queue clear' : 'queues clear'}{' '}
-                  <IconChevronDown size={16} aria-hidden="true" focusable="false" />
-                </summary>
-                <ul>
-                  {clearQueues.map((queue) => (
-                    <li key={queue.id}>
-                      <Link to={queue.to}>
-                        <span>{queue.label}</span>
-                        <span>
-                          0 <IconArrowUpRight size={14} />
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-            <p className="decision-queue-basis">
-              Each count belongs to its own queue. A project can appear in more than one area.
+            </ul>
+          ) : (
+            <p className="decision-queues-clear" role="status">
+              No pending work.
             </p>
-          </Card>
+          )}
+          {clearQueues.length > 0 && (
+            <details className="decision-clear-queues">
+              <summary>
+                {clearQueues.length} {clearQueues.length === 1 ? 'queue clear' : 'queues clear'}{' '}
+                <IconChevronDown size={16} aria-hidden="true" focusable="false" />
+              </summary>
+              <ul>
+                {clearQueues.map((queue) => (
+                  <li key={queue.id}>
+                    <Link to={queue.to}>{queue.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {pendingQueues.length > 1 && (
+            <p className="decision-queue-basis">A project can appear in more than one queue.</p>
+          )}
         </section>
-        <aside className="decision-side" aria-label="Quick actions and workspace preferences">
-          <section hidden={!show('shortcuts')} aria-labelledby="quick-actions-heading">
-            <Card className="decision-shortcuts">
-              <div className="section-heading">
-                <h2 id="quick-actions-heading">Quick actions</h2>
-              </div>
-              <div className="quick-grid current-quick-grid">
-                {actions.map((action) => {
-                  const content = (
-                    <>
-                      <span className={`action-icon tone-${action.tone}`}>
-                        <action.icon size={18} stroke={1.8} />
-                      </span>
-                      <span>
-                        <strong>{action.label}</strong>
-                        <small>{action.sub}</small>
-                      </span>
-                      <IconArrowUpRight className="quick-arrow" size={15} />
-                    </>
-                  );
-                  return action.to ? (
-                    <Link
-                      className="quick-action"
-                      to={action.to}
-                      key={action.label}
-                      data-motion-enter
-                    >
-                      {content}
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      className="quick-action"
-                      onClick={action.action}
-                      key={action.label}
-                      data-motion-enter
-                      data-ui-press
-                    >
-                      {content}
-                    </button>
-                  );
-                })}
-              </div>
-            </Card>
-          </section>
-          <Card className="decision-account">
-            <div className="section-heading">
-              <h2>Your workspace</h2>
-              <Link className="text-link" to="/settings">
-                Manage <IconArrowUpRight size={14} />
-              </Link>
-            </div>
-            <p className="decision-account-name">{preferences.name.trim() || 'Your profile'}</p>
-            <p>Profile, appearance and preferences in this browser.</p>
-            <Link className="decision-account-link" to="/settings">
-              Account & preferences <IconArrowRight size={16} />
-            </Link>
-          </Card>
-        </aside>
+        <section hidden={!show('shortcuts')} aria-labelledby="quick-actions-heading">
+          <h2 id="quick-actions-heading">Quick actions</h2>
+          <div className="decision-actions">
+            <Button onClick={() => setProjectOpen(true)}>
+              <IconPlus size={18} aria-hidden="true" /> New project
+            </Button>
+            <Button variant="secondary" onClick={() => setPersonOpen(true)}>
+              <IconUserPlus size={18} aria-hidden="true" /> Add teammate
+            </Button>
+          </div>
+        </section>
       </div>
-
-      <OperationalSnapshot hidden={!show('analytics')} />
 
       <section
         className="decision-work-areas"
         hidden={!show('desks')}
         aria-labelledby="work-areas-heading"
       >
-        <div className="section-heading">
-          <div>
-            <h2 id="work-areas-heading">Your work areas</h2>
-            <p className="decision-section-note">Related tools, grouped around the work you do.</p>
-          </div>
-          <Badge tone="neutral">{areas.length} areas</Badge>
-        </div>
-        <div className="work-area-grid current-desks">
+        <h2 id="work-areas-heading">Work areas</h2>
+        <div className="decision-work-area-links">
           {areas.map((area) => (
-            <Card className={`desk-card tone-${area.tone}`} key={area.title}>
-              <header>
-                <span className="area-icon">
-                  <area.icon size={23} />
-                </span>
-                <Link to={area.links[0].to} aria-label={`Open ${area.title}`}>
-                  <IconArrowUpRight size={18} />
-                </Link>
-              </header>
+            <div key={area.title}>
               <h3>{area.title}</h3>
-              <p>{area.description}</p>
-              <ul className="desk-links">
-                {area.links.slice(0, 2).map((link) => (
+              <ul>
+                {area.links.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to}>
-                      {link.label}
-                      <IconArrowRight size={15} />
-                    </Link>
+                    <Link to={link.to}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
-              <details className="desk-more">
-                <summary>
-                  More tools{' '}
-                  <span>
-                    1 <IconArrowDown size={14} aria-hidden="true" focusable="false" />
-                  </span>
-                </summary>
-                <ul className="desk-links">
-                  <li>
-                    <Link to={area.links[2].to}>
-                      {area.links[2].label}
-                      <IconArrowRight size={15} />
-                    </Link>
-                  </li>
-                </ul>
-              </details>
-            </Card>
+            </div>
           ))}
         </div>
       </section>
       <div hidden={!show('projects')}>
         <Card className="projects-preview">
           <div className="panel-heading">
-            <div>
-              <h2>Projects in motion</h2>
-              <p>
-                Current local records, up to three active projects. {complete} complete overall.
-              </p>
-            </div>
+            <h2>Active projects</h2>
             <Link className="text-link" to="/projects">
-              View all
-              <IconArrowUpRight size={15} />
+              All projects
             </Link>
           </div>
           <div className="table-wrap">
@@ -594,13 +391,9 @@ export function Overview() {
       <div hidden={!show('activity')}>
         <Card className="activity-preview">
           <div className="panel-heading">
-            <div>
-              <h2>Around the workspace</h2>
-              <p>The latest local demo updates.</p>
-            </div>
+            <h2>Recent activity</h2>
             <Link to="/activity" className="text-link">
               All activity
-              <IconArrowUpRight size={15} />
             </Link>
           </div>
           {data.activity.length === 0 && (
@@ -619,6 +412,7 @@ export function Overview() {
           ))}
         </Card>
       </div>
+      <OperationalSnapshot hidden={!show('analytics')} />
       {hidden.length === Object.keys(sections).length && (
         <Card className="empty-state">
           <h2>Your overview is hidden</h2>

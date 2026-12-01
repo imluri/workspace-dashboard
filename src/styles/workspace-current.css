@@ -363,7 +363,7 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
 }
 .nav-flyout small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   margin-top: 4px;
   color: var(--muted);

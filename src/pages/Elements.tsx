@@ -62,10 +62,8 @@ export function Elements() {
   return (
     <>
       <PageHeading
-        eyebrow="Your building blocks"
-        title="Small elements. Big possibilities."
-        description="A thoughtful collection of everyday interface essentials."
-        actions={<Badge tone="violet">Built with Tabler</Badge>}
+        title="Interface elements"
+        description="Examples of buttons, forms, tables and dialogs."
       />
       <nav className="section-jumps" aria-label="Jump to element section">
         {[

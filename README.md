@@ -32,7 +32,8 @@ Use it for an internal tool, client portal, operations dashboard or your next pr
 - Click and keyboard controls, touch navigation, pointer-gap grace and reduced-motion positioning.
 - Four key totals at the top, followed by actionable work queues and compact quick actions.
 - Overdue work first, with queue links that open the matching project or invitation filters.
-- Compact billing and space comparisons with expandable counting details, work desks and CSV export.
+- Clearly labelled fictional billing and shared-space examples with expandable counting details.
+- Grouped work-area links and an overview CSV with the basis for each count.
 - Per-browser overview visibility preferences, with a restore action.
 - Client navigation that changes the content area without refreshing the page.
 - Rounded search modal with Ctrl/Cmd + K, keyboard navigation and page/section results.

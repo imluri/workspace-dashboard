@@ -16,6 +16,12 @@ npm run build
 
 For UI changes, review both themes and a narrow viewport. Include screenshots of changed layouts when helpful. Preserve keyboard focus, accessible labels, reduced-motion behaviour and native form semantics.
 
+## UI design
+
+Use the [Anti Slop UI rules](https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop-ui) when editing the template. Lead with the work users need to do. Use plain labels and lists for related links. Reserve badges, icons and accent colours for actions or real states. Use shadows to indicate elevation in menus and dialogs.
+
+Keep normal text readable in light and dark themes, show a clear keyboard focus indicator and give primary touch controls at least 44px of height. Label example data where it appears and give each chart a readable text summary.
+
 ## Keep the starter reusable
 
 - Put shared visual decisions in the tokens and reusable components.

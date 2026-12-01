@@ -10,9 +10,7 @@ export function Activity() {
   return (
     <>
       <PageHeading
-        eyebrow="Stay in the loop"
         title="Activity"
-        description="A shared story of progress, one small update at a time."
         actions={
           <Button
             variant="secondary"

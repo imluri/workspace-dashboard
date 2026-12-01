@@ -52,9 +52,7 @@ export function People() {
   return (
     <>
       <PageHeading
-        eyebrow="Good company"
         title="People"
-        description="The people who turn your plans into something real."
         actions={
           <>
             <Button

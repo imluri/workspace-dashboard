@@ -35,7 +35,7 @@
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--edge);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: none;
 }
@@ -47,16 +47,9 @@
   gap: 8px 16px;
 }
 .operational-snapshot-card-heading h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
-}
-.operational-snapshot-card-heading h3 svg {
-  flex: none;
-  color: var(--link);
 }
 .operational-snapshot-period {
   color: var(--muted);
@@ -173,7 +166,7 @@
   border-top: 1px solid var(--edge);
 }
 .operational-snapshot-details summary {
-  min-height: 40px;
+  min-height: 44px;
   padding: 16px 0 0;
   color: var(--muted);
   font-size: 12px;
@@ -193,7 +186,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   margin-top: 8px;
   color: var(--link);
   font-size: 12px;

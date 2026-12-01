@@ -22,9 +22,7 @@ export function Settings() {
   return (
     <>
       <PageHeading
-        eyebrow="Make yourself at home"
         title="Settings"
-        description="Your workspace, with a little more you in it."
         actions={
           <Badge tone="teal">
             <IconShieldCheck size={14} />

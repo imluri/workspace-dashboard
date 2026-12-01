@@ -300,7 +300,6 @@ export function GroupedNavigation({ onOpen }: { onOpen?: () => void }) {
       >
         <IconLayoutDashboard size={20} />
         <span>Overview</span>
-        {location.pathname === '/' && <span className="nav-active-dot" />}
       </Link>
       <p className="nav-group-label">Work areas</p>
       {dashboardConfig.navigation.map((group, index) => {
@@ -326,7 +325,7 @@ export function GroupedNavigation({ onOpen }: { onOpen?: () => void }) {
           >
             <GroupIcon size={20} />
             <span>{group.label}</span>
-            <IconChevronRight size={16} />
+            <IconChevronRight aria-hidden="true" size={16} />
           </button>
         );
       })}
@@ -363,7 +362,6 @@ export function GroupedNavigation({ onOpen }: { onOpen?: () => void }) {
                     <strong>{item.label}</strong>
                     <small>{item.description}</small>
                   </span>
-                  <IconChevronRight size={15} />
                 </Link>
               ))}
           </nav>

@@ -6,7 +6,6 @@ import {
   IconArrowsDiagonalMinimize2,
   IconMessageCircle,
   IconX,
-  IconArrowUpRight,
 } from '@tabler/icons-react';
 import { searchEntries } from '../config';
 import { Button, IconButton } from './ui';
@@ -119,8 +118,8 @@ export function GuidePanel({ page }: { page: string }) {
         id: crypto.randomUUID(),
         role: 'guide',
         text: matches.length
-          ? 'Here are a few places to try. Each link opens the page and takes you to the right section.'
-          : `You’re on ${page}. Try a project, explore the reusable elements, or adjust your workspace’s appearance.`,
+          ? 'Matching pages and features'
+          : 'No matching pages. Try a shorter question or choose a link below.',
         links: (matches.length ? matches : quickLinks.slice(0, 3)).map((entry) => ({
           label: entry.label,
           to: entry.to,
@@ -204,9 +203,6 @@ export function GuidePanel({ page }: { page: string }) {
             </button>
           )}
           <header className="guide-header">
-            <span className="guide-symbol">
-              <IconMessageCircle size={20} />
-            </span>
             <div>
               <strong>Workspace guide</strong>
               <small>On {page}</small>
@@ -233,15 +229,12 @@ export function GuidePanel({ page }: { page: string }) {
           <div className="guide-body" ref={body}>
             {!messages.length ? (
               <div className="guide-welcome">
-                <span className="eyebrow">A helpful starting point</span>
-                <h2>What’s next?</h2>
-                <p>Find your way around, explore an element, or make this space your own.</p>
+                <p>Enter a page or feature name, or choose a shortcut below.</p>
                 <div className="guide-quick-links">
                   {quickLinks.map((entry) => (
                     <Link key={entry.to} to={entry.to}>
                       <entry.icon size={18} />
                       {entry.label}
-                      <IconArrowUpRight size={16} />
                     </Link>
                   ))}
                 </div>
@@ -261,7 +254,6 @@ export function GuidePanel({ page }: { page: string }) {
                     {item.links?.map((link) => (
                       <Link key={link.to} to={link.to} className="guide-result">
                         {link.label}
-                        <IconArrowUpRight size={15} />
                       </Link>
                     ))}
                   </div>
@@ -283,7 +275,7 @@ export function GuidePanel({ page }: { page: string }) {
               <textarea
                 ref={composer}
                 id="guide-message"
-                placeholder="Where would you like to go?"
+                placeholder="Try projects or forms"
                 value={message}
                 maxLength={1000}
                 rows={1}

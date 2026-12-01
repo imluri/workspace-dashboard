@@ -54,7 +54,6 @@ function NotFound() {
   return (
     <>
       <PageHeading
-        eyebrow="A small detour"
         title="Page not found"
         description="This address doesn’t lead to a workspace page."
       />

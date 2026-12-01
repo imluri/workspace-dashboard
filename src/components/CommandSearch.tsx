@@ -1,14 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  IconArrowUpRight,
-  IconSearch,
-  IconCornerDownLeft,
-  IconArrowUp,
-  IconArrowDown,
-} from '@tabler/icons-react';
+import { IconSearch, IconArrowUp, IconArrowDown } from '@tabler/icons-react';
 import { searchEntries } from '../config';
-import { Dialog, EmptyState } from './ui';
+import { Dialog } from './ui';
 
 export function CommandSearch({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -40,13 +34,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
     navigate(to);
   };
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title="Find your next step"
-      description="Search pages, features and settings."
-      className="command-dialog"
-    >
+    <Dialog open={open} onClose={onClose} title="Search workspace" className="command-dialog">
       <div className="command-input-wrap">
         <IconSearch size={21} />
         <input
@@ -54,7 +42,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
           autoFocus
           type="search"
           className="form-control command-input"
-          placeholder="Where would you like to go?"
+          placeholder="Try projects, forms or appearance"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -83,38 +71,32 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
           }}
         />
       </div>
-      <div className="command-results" id={listId} role="listbox" aria-label="Navigation results">
-        <p className="eyebrow command-label">
-          {query
-            ? `${results.length} result${results.length === 1 ? '' : 's'}`
-            : 'Pages & features'}
+      <div className="command-results">
+        <p className="command-label" role="status">
+          {query.trim() && `${results.length} ${results.length === 1 ? 'result' : 'results'}`}
         </p>
-        {results.map((item, index) => (
-          <button
-            key={item.to}
-            id={`${listId}-${index}`}
-            className={`command-result ${index === selected ? 'selected' : ''}`}
-            role="option"
-            aria-selected={index === selected}
-            tabIndex={-1}
-            onPointerMove={() => setSelected(index)}
-            onClick={() => choose(item.to)}
-          >
-            <span className="command-result-icon">
-              <item.icon size={20} />
-            </span>
-            <span>
-              <strong>{item.label}</strong>
-              <small>{item.description}</small>
-            </span>
-            <IconArrowUpRight size={17} />
-          </button>
-        ))}
+        <div id={listId} role="listbox" aria-label="Navigation results">
+          {results.map((item, index) => (
+            <button
+              key={item.to}
+              id={`${listId}-${index}`}
+              className={`command-result ${index === selected ? 'selected' : ''}`}
+              role="option"
+              aria-selected={index === selected}
+              tabIndex={-1}
+              onPointerMove={() => setSelected(index)}
+              onClick={() => choose(item.to)}
+            >
+              <item.icon className="command-result-icon" size={19} aria-hidden="true" />
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.description}</small>
+              </span>
+            </button>
+          ))}
+        </div>
         {!results.length && (
-          <EmptyState
-            title="No matches yet"
-            description="Try “forms”, “projects”, or “appearance”."
-          />
+          <p className="command-empty">Try a page name or a shorter search term.</p>
         )}
       </div>
       <div className="command-footer">
@@ -127,13 +109,13 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
             <IconArrowDown size={12} aria-hidden="true" focusable="false" />
             <span className="visually-hidden">Arrow down</span>
           </kbd>{' '}
-          to explore
+          to move
         </span>
         <span>
-          <IconCornerDownLeft size={14} /> to open
+          <kbd>Enter</kbd> to open
         </span>
         <span>
-          <kbd>esc</kbd> to close
+          <kbd>Esc</kbd> to close
         </span>
       </div>
     </Dialog>

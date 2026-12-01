@@ -1,7 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router';
-import { IconArrowUpRight, IconBuilding, IconReceipt } from '@tabler/icons-react';
-import { Badge, Card } from './ui';
+import { Card } from './ui';
 import '../styles/operational-snapshot.css';
 
 interface Props {
@@ -27,17 +26,14 @@ export function OperationalSnapshot({ hidden = false }: Props) {
   return (
     <section className="operational-snapshot" hidden={hidden} aria-labelledby={headingId}>
       <header className="operational-snapshot-heading">
-        <h2 id={headingId}>Operational snapshot</h2>
-        <Badge tone="neutral">Fixed fictional example</Badge>
+        <h2 id={headingId}>Example reports</h2>
+        <span className="operational-snapshot-period">Fictional data</span>
       </header>
       <div className="operational-snapshot-grid">
         <Card className="operational-snapshot-card">
           <header className="operational-snapshot-card-heading">
-            <h3>
-              <IconReceipt size={18} aria-hidden="true" />
-              Billing
-            </h3>
-            <Badge tone="teal">USD</Badge>
+            <h3>Billing</h3>
+            <span className="operational-snapshot-period">USD</span>
           </header>
           <dl className="operational-snapshot-headline">
             <div>
@@ -88,18 +84,13 @@ export function OperationalSnapshot({ hidden = false }: Props) {
               browser. Void charges and reversed receipts are excluded. Recorded receipts do not
               establish bank settlement. No billing provider is connected.
             </p>
-            <Link to="/elements?section=tables">
-              Explore table patterns <IconArrowUpRight size={15} aria-hidden="true" />
-            </Link>
+            <Link to="/elements?section=tables">Table examples</Link>
           </details>
         </Card>
 
         <Card className="operational-snapshot-card">
           <header className="operational-snapshot-card-heading">
-            <h3>
-              <IconBuilding size={18} aria-hidden="true" />
-              Shared spaces
-            </h3>
+            <h3>Shared spaces</h3>
             <span className="operational-snapshot-period">1–28 Nov 2026</span>
           </header>
           <dl className="operational-snapshot-headline">
@@ -153,13 +144,10 @@ export function OperationalSnapshot({ hidden = false }: Props) {
             <summary>About this example window</summary>
             <p>
               Fixed fictional, non-cancelled reservations in active spaces from 1 to 28 November
-              2026. Overlapping minutes count once. This date window stays fixed when the dashboard
-              refreshes. Opening hours and attendance are not included, so these totals do not show
-              a utilisation percentage.
+              2026. Overlapping minutes count once. A utilisation rate would also require opening
+              hours and attendance data.
             </p>
-            <Link to="/elements?section=forms">
-              Explore form patterns <IconArrowUpRight size={15} aria-hidden="true" />
-            </Link>
+            <Link to="/elements?section=forms">Form examples</Link>
           </details>
         </Card>
       </div>

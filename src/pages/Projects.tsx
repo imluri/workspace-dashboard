@@ -89,9 +89,7 @@ export function Projects() {
   return (
     <>
       <PageHeading
-        eyebrow="Make good things happen"
         title="Projects"
-        description="A clear home for the work you’re bringing to life."
         actions={
           <>
             <Button variant="secondary" onClick={exportProjects}>
