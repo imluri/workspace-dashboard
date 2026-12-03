@@ -46,7 +46,7 @@ after(() => server.close());
 
 async function setup(
   t: TestContext,
-  { width = 1280, fine = true, reduced = false, native = true } = {},
+  { width = 1280, fine = true, reduced = false, native = true, recent = '' } = {},
 ) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const dom = new JSDOM(
@@ -55,6 +55,7 @@ async function setup(
   );
   const win = dom.window,
     doc = win.document;
+  if (recent) win.localStorage.setItem('workspace.recent-pages.v1', recent);
   Object.defineProperty(win, 'innerWidth', { value: width, writable: true });
   Object.defineProperty(win, 'innerHeight', { value: 720, writable: true });
   win.matchMedia = (query) => ({
@@ -305,6 +306,67 @@ test('native click focus changes preserve the shared host and route navigation c
   assert.equal(host.hidden, true);
   await h.click(h.triggers[1]);
   assert.equal(host.querySelector('[aria-current="page"]')?.getAttribute('href'), '/elements');
+});
+
+test('Recent gives three distinct shortcuts and hides the page that is already open', async (t) => {
+  const h = await setup(t);
+  const recentLinks = () => [
+    ...h.doc.querySelectorAll<HTMLAnchorElement>('[aria-labelledby="recent-pages-heading"] a'),
+  ];
+  const openPage = async (group: number, path: string) => {
+    await h.click(h.triggers[group]);
+    await h.click(h.host().querySelector(`a[href="${path}"]`)!);
+  };
+
+  assert.equal(h.doc.getElementById('recent-pages-heading'), null);
+  await openPage(0, '/projects');
+  assert.equal(h.doc.getElementById('recent-pages-heading'), null);
+  await openPage(0, '/people');
+  await openPage(1, '/settings');
+  await openPage(0, '/activity');
+  assert.deepEqual(
+    recentLinks().map((link) => link.getAttribute('href')),
+    ['/settings', '/people', '/projects'],
+  );
+  assert.ok(recentLinks().every((link) => link.matches('.nav-item') && link.querySelector('svg')));
+
+  await h.click(recentLinks()[0]);
+  assert.equal(h.doc.getElementById('route')?.textContent, '/settings');
+  assert.deepEqual(
+    recentLinks().map((link) => link.getAttribute('href')),
+    ['/activity', '/people', '/projects'],
+  );
+
+  await h.click(h.doc.querySelector('.grouped-navigation > a[href="/"]')!);
+  assert.deepEqual(
+    recentLinks().map((link) => link.getAttribute('href')),
+    ['/settings', '/activity', '/people'],
+  );
+  assert.deepEqual(JSON.parse(h.win.localStorage.getItem('workspace.recent-pages.v1')!), [
+    '/settings',
+    '/activity',
+    '/people',
+    '/projects',
+  ]);
+});
+
+test('Recent restores only configured page paths from browser storage', async (t) => {
+  const h = await setup(t, {
+    recent: JSON.stringify([
+      '/',
+      '/people',
+      '/missing',
+      '/people',
+      '/projects?status=Planned',
+      '/settings',
+    ]),
+  });
+  assert.deepEqual(
+    [...h.doc.querySelectorAll('[aria-labelledby="recent-pages-heading"] a')].map((link) =>
+      link.getAttribute('href'),
+    ),
+    ['/people', '/settings'],
+  );
 });
 
 test('coarse/touch and narrow viewports retain click and keyboard without hover or touching mobile search', async (t) => {

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router';
 import {
   IconArrowUp,
   IconArrowsDiagonal,
   IconArrowsDiagonalMinimize2,
-  IconMessageCircle,
+  IconHelpCircle,
   IconX,
 } from '@tabler/icons-react';
 import { searchEntries } from '../config';
@@ -81,7 +82,7 @@ export function GuidePanel({ page }: { page: string }) {
         width: Math.max(320, Math.min(window.innerWidth - 40, drag.width + drag.x - event.clientX)),
         height: Math.max(
           360,
-          Math.min(window.innerHeight - 100, drag.height + drag.y - event.clientY),
+          Math.min(window.innerHeight - 100, drag.height + event.clientY - drag.y),
         ),
       });
     const end = () => setDrag(null);
@@ -98,7 +99,7 @@ export function GuidePanel({ page }: { page: string }) {
   const close = () => {
     setOpen(false);
     setFullscreen(false);
-    launcher.current?.focus();
+    requestAnimationFrame(() => launcher.current?.focus());
   };
   const reply = (text: string) => {
     if (!text.trim()) return;
@@ -131,192 +132,202 @@ export function GuidePanel({ page }: { page: string }) {
 
   return (
     <>
-      {open && (
-        <section
-          ref={panel}
-          className={`guide-panel ${fullscreen ? 'fullscreen' : ''} ${drag ? 'is-resizing' : ''}`}
-          style={fullscreen ? undefined : { width: size.width, height: size.height }}
-          role={fullscreen ? 'dialog' : 'region'}
-          aria-label="Demo workspace guide"
-          aria-modal={fullscreen || undefined}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') {
-              event.stopPropagation();
-              close();
-            }
-            if (fullscreen && event.key === 'Tab') {
-              const focusable = panel.current?.querySelectorAll<HTMLElement>(
-                'button, a[href], textarea, [tabindex="0"]',
-              );
-              if (!focusable?.length) return;
-              const first = focusable[0];
-              const last = focusable[focusable.length - 1];
-              if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-              } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
+      <button
+        ref={launcher}
+        className="btn page-guide-trigger"
+        type="button"
+        onClick={() => (open ? close() : setOpen(true))}
+        aria-label="Page guide"
+        aria-expanded={open}
+        aria-controls={open ? 'page-guide-panel' : undefined}
+        title="Page guide"
+      >
+        <IconHelpCircle aria-hidden="true" size={19} />
+        <span>Page guide</span>
+      </button>
+      {open &&
+        createPortal(
+          <section
+            ref={panel}
+            id="page-guide-panel"
+            className={`guide-panel ${fullscreen ? 'fullscreen' : ''} ${drag ? 'is-resizing' : ''}`}
+            style={fullscreen ? undefined : { width: size.width, height: size.height }}
+            role={fullscreen ? 'dialog' : 'region'}
+            aria-label="Demo workspace guide"
+            aria-modal={fullscreen || undefined}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                close();
               }
-            }
-          }}
-        >
-          {!fullscreen && (
-            <button
-              className="guide-resize"
-              aria-label="Resize guide. Use arrow keys to adjust."
-              title="Drag to resize"
-              onPointerDown={(event) => {
-                event.preventDefault();
-                setDrag({ x: event.clientX, y: event.clientY, ...size });
-              }}
-              onKeyDown={(event) => {
-                const step = event.shiftKey ? 40 : 16;
-                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+              if (fullscreen && event.key === 'Tab') {
+                const focusable = panel.current?.querySelectorAll<HTMLElement>(
+                  'button, a[href], textarea, [tabindex="0"]',
+                );
+                if (!focusable?.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
                   event.preventDefault();
-                  setSize((current) => ({
-                    width: Math.min(
-                      window.innerWidth - 40,
-                      Math.max(
-                        320,
-                        current.width +
-                          (event.key === 'ArrowLeft'
-                            ? step
-                            : event.key === 'ArrowRight'
-                              ? -step
-                              : 0),
-                      ),
-                    ),
-                    height: Math.min(
-                      window.innerHeight - 100,
-                      Math.max(
-                        360,
-                        current.height +
-                          (event.key === 'ArrowUp' ? step : event.key === 'ArrowDown' ? -step : 0),
-                      ),
-                    ),
-                  }));
+                  last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                  event.preventDefault();
+                  first.focus();
                 }
-              }}
-            >
-              <IconArrowsDiagonal size={13} />
-            </button>
-          )}
-          <header className="guide-header">
-            <div>
-              <strong>Workspace guide</strong>
-              <small>On {page}</small>
-            </div>
-            <IconButton
-              label={fullscreen ? 'Exit fullscreen' : 'Expand guide'}
-              onClick={() => setFullscreen((value) => !value)}
-            >
-              {fullscreen ? (
-                <IconArrowsDiagonalMinimize2 size={19} />
-              ) : (
-                <IconArrowsDiagonal size={19} />
-              )}
-            </IconButton>
-            <button
-              ref={closeButton}
-              className="btn btn-ghost icon-button"
-              aria-label="Close guide"
-              onClick={close}
-            >
-              <IconX size={19} />
-            </button>
-          </header>
-          <div className="guide-body" ref={body}>
-            {!messages.length ? (
-              <div className="guide-welcome">
-                <p>Enter a page or feature name, or choose a shortcut below.</p>
-                <div className="guide-quick-links">
-                  {quickLinks.map((entry) => (
-                    <Link key={entry.to} to={entry.to}>
-                      <entry.icon size={18} />
-                      {entry.label}
-                    </Link>
-                  ))}
-                </div>
-                <span className="guide-demo-label">Local demo · no AI service connected</span>
+              }
+            }}
+          >
+            {!fullscreen && (
+              <button
+                className="guide-resize"
+                aria-label="Resize guide. Use arrow keys to adjust."
+                title="Drag to resize"
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  setDrag({ x: event.clientX, y: event.clientY, ...size });
+                }}
+                onKeyDown={(event) => {
+                  const step = event.shiftKey ? 40 : 16;
+                  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+                    event.preventDefault();
+                    setSize((current) => ({
+                      width: Math.min(
+                        window.innerWidth - 40,
+                        Math.max(
+                          320,
+                          current.width +
+                            (event.key === 'ArrowLeft'
+                              ? step
+                              : event.key === 'ArrowRight'
+                                ? -step
+                                : 0),
+                        ),
+                      ),
+                      height: Math.min(
+                        window.innerHeight - 100,
+                        Math.max(
+                          360,
+                          current.height +
+                            (event.key === 'ArrowDown'
+                              ? step
+                              : event.key === 'ArrowUp'
+                                ? -step
+                                : 0),
+                        ),
+                      ),
+                    }));
+                  }
+                }}
+              >
+                <IconArrowsDiagonal size={13} />
+              </button>
+            )}
+            <header className="guide-header">
+              <div>
+                <strong>Workspace guide</strong>
+                <small>On {page}</small>
               </div>
-            ) : (
-              <>
-                <div className="guide-reset">
-                  <Button variant="ghost" onClick={() => setMessages([])}>
-                    New conversation
-                  </Button>
-                </div>
-                {messages.map((item) => (
-                  <div className={`guide-message ${item.role}`} key={item.id}>
-                    <small>{item.role === 'user' ? 'You' : 'Demo guide'}</small>
-                    <p>{item.text}</p>
-                    {item.links?.map((link) => (
-                      <Link key={link.to} to={link.to} className="guide-result">
-                        {link.label}
+              <IconButton
+                label={fullscreen ? 'Exit fullscreen' : 'Expand guide'}
+                onClick={() => setFullscreen((value) => !value)}
+              >
+                {fullscreen ? (
+                  <IconArrowsDiagonalMinimize2 size={19} />
+                ) : (
+                  <IconArrowsDiagonal size={19} />
+                )}
+              </IconButton>
+              <button
+                ref={closeButton}
+                className="btn btn-ghost icon-button"
+                aria-label="Close guide"
+                onClick={close}
+              >
+                <IconX size={19} />
+              </button>
+            </header>
+            <div className="guide-body" ref={body}>
+              {!messages.length ? (
+                <div className="guide-welcome">
+                  <p>Enter a page or feature name, or choose a shortcut below.</p>
+                  <div className="guide-quick-links">
+                    {quickLinks.map((entry) => (
+                      <Link key={entry.to} to={entry.to}>
+                        <entry.icon size={18} />
+                        {entry.label}
                       </Link>
                     ))}
                   </div>
-                ))}
-              </>
-            )}
-          </div>
-          <form
-            className="guide-composer"
-            onSubmit={(event) => {
-              event.preventDefault();
-              reply(message);
-            }}
-          >
-            <label className="visually-hidden" htmlFor="guide-message">
-              Ask about the workspace
-            </label>
-            <div className="composer-input">
-              <textarea
-                ref={composer}
-                id="guide-message"
-                placeholder="Try projects or forms"
-                value={message}
-                maxLength={1000}
-                rows={1}
-                onChange={(event) => setMessage(event.target.value)}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === 'Enter' &&
-                    !event.shiftKey &&
-                    !event.nativeEvent.isComposing &&
-                    event.keyCode !== 229
-                  ) {
-                    event.preventDefault();
-                    reply(message);
-                  }
-                }}
-              />
-              <button
-                className="composer-send"
-                type="submit"
-                aria-label="Send message"
-                disabled={!message.trim()}
-              >
-                <IconArrowUp size={21} />
-              </button>
+                  <span className="guide-demo-label">Local demo · no AI service connected</span>
+                </div>
+              ) : (
+                <>
+                  <div className="guide-reset">
+                    <Button variant="ghost" onClick={() => setMessages([])}>
+                      New conversation
+                    </Button>
+                  </div>
+                  {messages.map((item) => (
+                    <div className={`guide-message ${item.role}`} key={item.id}>
+                      <small>{item.role === 'user' ? 'You' : 'Demo guide'}</small>
+                      <p>{item.text}</p>
+                      {item.links?.map((link) => (
+                        <Link key={link.to} to={link.to} className="guide-result">
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </>
+              )}
             </div>
-            <p>
-              Enter to send <span>·</span> Shift + Enter for a new line
-            </p>
-          </form>
-        </section>
-      )}
-      <button
-        ref={launcher}
-        className={`guide-launcher ${open ? 'is-open' : ''}`}
-        onClick={() => (open ? close() : setOpen(true))}
-        aria-label={open ? 'Close workspace guide' : 'Open workspace guide'}
-        aria-expanded={open}
-        title="Workspace guide"
-      >
-        {open ? <IconX size={24} /> : <IconMessageCircle size={25} />}
-      </button>
+            <form
+              className="guide-composer"
+              onSubmit={(event) => {
+                event.preventDefault();
+                reply(message);
+              }}
+            >
+              <label className="visually-hidden" htmlFor="guide-message">
+                Ask about the workspace
+              </label>
+              <div className="composer-input">
+                <textarea
+                  ref={composer}
+                  id="guide-message"
+                  placeholder="Try projects or forms"
+                  value={message}
+                  maxLength={1000}
+                  rows={1}
+                  onChange={(event) => setMessage(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === 'Enter' &&
+                      !event.shiftKey &&
+                      !event.nativeEvent.isComposing &&
+                      event.keyCode !== 229
+                    ) {
+                      event.preventDefault();
+                      reply(message);
+                    }
+                  }}
+                />
+                <button
+                  className="composer-send"
+                  type="submit"
+                  aria-label="Send message"
+                  disabled={!message.trim()}
+                >
+                  <IconArrowUp size={21} />
+                </button>
+              </div>
+              <p>
+                Enter to send <span>·</span> Shift + Enter for a new line
+              </p>
+            </form>
+          </section>,
+          document.body,
+        )}
     </>
   );
 }

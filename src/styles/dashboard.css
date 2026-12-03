@@ -270,8 +270,10 @@ kbd {
   min-height: 0;
   overflow: auto;
   padding: 26px 0 18px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--edge) transparent;
+  scrollbar-width: none;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
 }
 .sidebar-scroll .nav-item:focus-visible {
   outline-offset: -2px;
@@ -293,7 +295,7 @@ kbd {
   align-items: center;
   gap: 11px;
   min-height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 10px 12px;
   margin: 3px 0;
   color: var(--muted);
@@ -337,7 +339,7 @@ kbd {
   min-height: 44px;
   flex: 1;
   text-align: left;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
 }
 .account-profile:hover {
   background: var(--surface-soft);
@@ -362,7 +364,7 @@ kbd {
   left: 10px;
   right: 10px;
   border: 1px solid var(--edge);
-  border-radius: 13px;
+  border-radius: var(--radius);
   padding: 7px;
   background: var(--surface);
   box-shadow: var(--shadow-floating);
@@ -570,7 +572,7 @@ kbd {
   width: 38px;
   min-height: 38px;
   flex-shrink: 0;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
 }
 .icon-button.liked {
   color: var(--rose);
@@ -595,7 +597,7 @@ kbd {
 }
 .quick-action {
   border: 1px solid var(--edge);
-  border-radius: 13px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   gap: 11px;
@@ -654,7 +656,7 @@ kbd {
 .work-area {
   padding: 19px;
   border: 1px solid color-mix(in srgb, var(--tone) 16%, var(--edge));
-  border-radius: 17px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--tone) 3%, var(--surface));
   color: var(--ink);
 }
@@ -1107,14 +1109,14 @@ textarea.form-control {
   padding: 3px;
   background: var(--surface);
   border: 1px solid var(--edge);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   gap: 2px;
 }
 .segmented-control button {
   width: 33px;
   height: 33px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   display: grid;
   place-items: center;
   background: transparent;
@@ -1329,7 +1331,7 @@ textarea.form-control {
 }
 .info-note {
   padding: 14px;
-  border-radius: 11px;
+  border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--blue) 17%, var(--edge));
   background: color-mix(in srgb, var(--blue) 5%, var(--surface));
   color: var(--muted);
@@ -1341,7 +1343,7 @@ textarea.form-control {
   max-height: calc(100dvh - 40px);
   margin: auto;
   padding: 0;
-  border-radius: 21px;
+  border-radius: var(--radius-dialog);
   border: 1px solid var(--edge);
   color: var(--ink);
   background: var(--surface);
@@ -1879,7 +1881,7 @@ textarea.form-control {
   cursor: pointer;
   padding: 8px;
   border: 1px solid var(--edge);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 .theme-option.selected {
   border-color: var(--accent);
@@ -2011,40 +2013,32 @@ textarea.form-control {
 .section-highlight {
   animation: section-ring 2.4s ease-out;
 }
-.guide-launcher {
-  position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  right: 22px;
-  z-index: 41;
-  display: grid;
-  place-items: center;
-  height: 53px;
-  width: 53px;
-  border-radius: 19px;
-  border: 1px solid color-mix(in srgb, var(--accent) 85%, white);
-  background: var(--accent);
-  color: white;
-  box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 25%, transparent);
+.page-guide-trigger {
+  border: 1px solid var(--edge-strong);
+  color: var(--link);
+  background: var(--surface);
+  white-space: nowrap;
 }
-.guide-launcher:hover {
-  background: var(--accent-hover);
+:root:not([data-theme='dark']) .page-guide-trigger {
+  border-color: color-mix(in srgb, var(--link) 72%, var(--surface));
+  background: color-mix(in srgb, var(--link) 6%, var(--surface));
 }
-.guide-launcher.is-open {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+:root .page-guide-trigger:is(:hover, [aria-expanded='true']) {
+  border-color: var(--link);
+  color: var(--link);
+  background: color-mix(in srgb, var(--link) 12%, var(--surface));
 }
 .guide-panel {
   position: fixed;
   z-index: 40;
-  bottom: 84px;
+  top: calc(var(--header-height) + 12px);
   right: 22px;
   max-width: calc(100% - 32px);
-  max-height: calc(100dvh - 110px);
+  max-height: calc(100dvh - var(--header-height) - 24px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--edge-strong);
-  border-radius: 26px;
+  border-radius: var(--radius-dialog);
   background: var(--surface);
   box-shadow: var(--shadow-floating);
   animation: dialog-in 0.2s ease-out;
@@ -2057,23 +2051,19 @@ textarea.form-control {
   max-height: none;
   z-index: 60;
 }
-.guide-panel.fullscreen ~ .guide-launcher {
-  display: none;
-}
 .guide-panel.is-resizing {
   user-select: none;
 }
 .guide-resize {
   position: absolute;
-  top: 4px;
+  bottom: 4px;
   left: 4px;
   width: 20px;
   height: 20px;
   background: none;
   border: 0;
   color: var(--faint);
-  transform: rotate(-45deg);
-  cursor: nwse-resize;
+  cursor: nesw-resize;
   opacity: 0.55;
   z-index: 2;
   border-radius: 50%;
@@ -2148,7 +2138,7 @@ textarea.form-control {
 .guide-composer {
   padding: 16px 16px 14px;
   background: var(--surface);
-  border-radius: 0 0 26px 26px;
+  border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
 }
 .composer-input {
   display: flex;
@@ -2226,7 +2216,7 @@ textarea.form-control {
 }
 .guide-message.user {
   background: var(--surface-soft);
-  border-radius: 17px;
+  border-radius: var(--radius);
   padding: 14px;
   margin: 8px 0 18px 24px;
 }
@@ -2516,9 +2506,8 @@ textarea.form-control {
     left: 50%;
     bottom: 22px;
   }
-  .guide-launcher {
-    right: 17px;
-    bottom: max(17px, env(safe-area-inset-bottom));
+  .page-guide-trigger {
+    min-height: 44px;
   }
   .guide-panel {
     right: 17px;
@@ -2963,9 +2952,6 @@ textarea.form-control {
   .dialog-actions .btn {
     min-height: 44px;
   }
-  .workspace-dialog {
-    border-radius: 19px;
-  }
   .command-dialog .dialog-header {
     padding: 22px 20px 15px;
   }
@@ -3016,17 +3002,16 @@ textarea.form-control {
     gap: 8px;
     padding: 10px;
   }
-  .guide-launcher {
-    width: 49px;
-    height: 49px;
-    border-radius: 17px;
+  .page-guide-trigger {
+    width: 44px;
+    padding: 0;
+  }
+  .page-guide-trigger span {
+    display: none;
   }
   .guide-panel {
     right: 14px;
-    bottom: 79px;
     max-width: calc(100vw - 28px);
-    max-height: calc(100dvh - 98px);
-    border-radius: 23px;
   }
   .guide-panel.fullscreen {
     inset: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
@@ -3043,7 +3028,6 @@ textarea.form-control {
   }
   .guide-composer {
     padding: 14px 13px 12px;
-    border-radius: 0 0 23px 23px;
   }
   .composer-input textarea {
     font-size: 16px;
