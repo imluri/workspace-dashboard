@@ -114,6 +114,7 @@ export function AppShell() {
           <span className="demo-label">Local demo</span>
         </div>
         <div className="header-actions">
+          <GuidePanel page={title} />
           <Link
             className="icon-button btn btn-ghost"
             to="/activity"
@@ -212,7 +213,6 @@ export function AppShell() {
         </div>
       </main>
       <CommandSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <GuidePanel page={title} />
       <ToastRegion />
     </>
   );

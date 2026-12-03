@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router';
 import { IconChevronRight, IconLayoutDashboard } from '@tabler/icons-react';
 import { dashboardConfig } from '../config';
 import { animatePortalElement } from '../lib/motion';
+import { RecentNavigation } from './RecentNavigation';
 
 const FLYOUT_ID = 'workspace-navigation-flyout';
 const HEADING_ID = 'workspace-navigation-heading';
@@ -293,6 +294,7 @@ export function GroupedNavigation({ onOpen }: { onOpen?: () => void }) {
   const group = dashboardConfig.navigation[openIndex ?? lastGroup.current];
   return (
     <div className="grouped-navigation">
+      <RecentNavigation pathname={location.pathname} />
       <Link
         to="/"
         className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}

@@ -22,8 +22,9 @@
   --danger: #bc3e55;
   --shadow: 0 2px 3px #1b2b4503, 0 8px 28px #1b2b4505;
   --shadow-floating: 0 18px 70px #1b2b4526, 0 2px 8px #1b2b450a;
-  --radius: 18px;
-  --radius-control: 10px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-dialog: 12px;
   --header-height: 68px;
   --sidebar-width: 242px;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
