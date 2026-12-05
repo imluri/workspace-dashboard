@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import {
   IconX,
   IconCircleCheck,
@@ -295,23 +296,40 @@ export function EmptyState({
 
 export function ToastRegion() {
   const { toasts, dismissToast } = useWorkspace();
-  return (
-    <div className="toast-region" aria-live="polite" aria-atomic="false">
-      {toasts.map((item) => (
-        <div className={`workspace-toast ${item.tone}`} key={item.id} role="status">
-          {item.tone === 'danger' ? (
-            <IconAlertTriangle size={20} />
-          ) : item.tone === 'info' ? (
-            <IconInfoCircle size={20} />
-          ) : (
-            <IconCircleCheck size={20} />
-          )}
-          <span>{item.message}</span>
-          <IconButton label="Dismiss notification" onClick={() => dismissToast(item.id)}>
-            <IconX size={16} />
-          </IconButton>
-        </div>
-      ))}
-    </div>
+  return createPortal(
+    <aside className="toast-region" aria-label="Action notifications">
+      <div className="visually-hidden" role="status" aria-atomic="false" aria-relevant="additions">
+        {toasts
+          .filter((item) => item.tone !== 'danger')
+          .map((item) => (
+            <div key={item.id}>{item.message}</div>
+          ))}
+      </div>
+      <div className="visually-hidden" role="alert" aria-atomic="false" aria-relevant="additions">
+        {toasts
+          .filter((item) => item.tone === 'danger')
+          .map((item) => (
+            <div key={item.id}>{item.message}</div>
+          ))}
+      </div>
+      <div className="toast-stack" hidden={toasts.length === 0}>
+        {toasts.map((item) => (
+          <div className={`workspace-toast ${item.tone}`} key={item.id}>
+            {item.tone === 'danger' ? (
+              <IconAlertTriangle size={20} aria-hidden="true" />
+            ) : item.tone === 'info' ? (
+              <IconInfoCircle size={20} aria-hidden="true" />
+            ) : (
+              <IconCircleCheck size={20} aria-hidden="true" />
+            )}
+            <p>{item.message}</p>
+            <IconButton label="Dismiss notification" onClick={() => dismissToast(item.id)}>
+              <IconX size={17} aria-hidden="true" />
+            </IconButton>
+          </div>
+        ))}
+      </div>
+    </aside>,
+    document.body,
   );
 }
