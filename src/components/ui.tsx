@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ComponentPropsWithRef, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import {
   IconX,
@@ -44,6 +44,18 @@ export function IconButton({
     >
       {children}
     </Button>
+  );
+}
+
+export function CloseButton({
+  label,
+  className = '',
+  ...props
+}: Omit<ComponentPropsWithRef<'button'>, 'children'> & { label: string }) {
+  return (
+    <IconButton label={label} className={`close-icon-button ${className}`} {...props}>
+      <IconX size={20} aria-hidden="true" />
+    </IconButton>
   );
 }
 
@@ -264,9 +276,7 @@ export function Dialog({
           <h2 id={titleId}>{rendered.title}</h2>
           {rendered.description && <p id={descriptionId}>{rendered.description}</p>}
         </div>
-        <IconButton label="Close dialog" onClick={onClose} disabled={busy}>
-          <IconX size={20} />
-        </IconButton>
+        <CloseButton label="Close dialog" onClick={onClose} disabled={busy} />
       </div>
       {rendered.children}
     </dialog>
@@ -323,9 +333,7 @@ export function ToastRegion() {
               <IconCircleCheck size={20} aria-hidden="true" />
             )}
             <p>{item.message}</p>
-            <IconButton label="Dismiss notification" onClick={() => dismissToast(item.id)}>
-              <IconX size={17} aria-hidden="true" />
-            </IconButton>
+            <CloseButton label="Dismiss notification" onClick={() => dismissToast(item.id)} />
           </div>
         ))}
       </div>

@@ -6,10 +6,9 @@ import {
   IconArrowsDiagonal,
   IconArrowsDiagonalMinimize2,
   IconHelpCircle,
-  IconX,
 } from '@tabler/icons-react';
 import { searchEntries } from '../config';
-import { Button, IconButton } from './ui';
+import { Button, CloseButton, IconButton } from './ui';
 
 type Message = {
   id: string;
@@ -237,14 +236,7 @@ export function GuidePanel({ page }: { page: string }) {
                   <IconArrowsDiagonal size={19} />
                 )}
               </IconButton>
-              <button
-                ref={closeButton}
-                className="btn btn-ghost icon-button"
-                aria-label="Close guide"
-                onClick={close}
-              >
-                <IconX size={19} />
-              </button>
+              <CloseButton ref={closeButton} label="Close guide" onClick={close} />
             </header>
             <div className="guide-body" ref={body}>
               {!messages.length ? (

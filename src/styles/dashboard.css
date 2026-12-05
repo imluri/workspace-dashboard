@@ -574,6 +574,19 @@ kbd {
   flex-shrink: 0;
   border-radius: var(--radius-control);
 }
+.icon-button.close-icon-button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.close-icon-button:hover:not(:disabled) {
+  background: var(--inset);
+  color: var(--ink);
+}
 .icon-button.liked {
   color: var(--rose);
   background: color-mix(in srgb, var(--rose) 10%, var(--surface));
@@ -1486,13 +1499,6 @@ textarea.form-control {
   border: 0;
   padding-bottom: 14px;
 }
-.command-dialog .dialog-header .icon-button {
-  border: 1px solid var(--edge);
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  border-radius: var(--radius-control);
-}
 .command-input-wrap {
   position: relative;
   margin: 0 22px 17px;
@@ -1615,12 +1621,6 @@ textarea.form-control {
 .workspace-toast > p {
   margin: 0.6rem 0;
   overflow-wrap: anywhere;
-}
-.workspace-toast .icon-button {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  min-block-size: 2.75rem;
-  border-radius: var(--radius-control);
 }
 .section-jumps {
   display: flex;
