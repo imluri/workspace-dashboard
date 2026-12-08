@@ -32,6 +32,8 @@ Primitives are exported from `src/components/ui.tsx`. They use standard HTML and
 
 ## Fields and errors
 
+Use the shared styles in [`src/styles/fields.css`](../src/styles/fields.css) for labels, controls and feedback. Group related fields with `.form-grid`.
+
 The `htmlFor` prop must match the nested control’s `id`. Pass `aria-describedby` to connect help or errors to that control; the generated IDs are `${htmlFor}-hint` and `${htmlFor}-error`. Set `aria-invalid` when appropriate. Each error message is announced with `role="alert"`.
 
 ```tsx
@@ -88,7 +90,7 @@ The overview adds `OperationalSnapshot` in `src/components/OperationalSnapshot.t
 
 The top totals and pending work come from `buildOverview(projects, people, now?)` in `src/lib/overview.ts`. `openQueueCount` counts work categories, so it can differ from a sum of the row counts. Use `isProjectOverdue` for the same local-calendar due-date rule in destination filters. Zero is an empty count; when adding an API, render an unavailable response separately with an explanation and retry action.
 
-- `.form-grid`: two columns, stacked below 600px.
+- `.form-grid`: two columns on wider screens, stacked at 760px and below.
 - `.filter-toolbar`: aligned search, dropdowns, result count and view controls.
 - `.element-demo`: wrapping action row with consistent gaps.
 - `.panel-heading`: title/description and trailing action.

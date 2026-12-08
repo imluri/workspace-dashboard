@@ -379,6 +379,7 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
 }
 .inline-create-field .btn {
   flex-shrink: 0;
+  min-height: var(--field-control-height);
   padding-inline: 10px;
   gap: 5px;
 }

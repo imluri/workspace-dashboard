@@ -7,6 +7,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/sora/600.css';
 import '@tabler/core/dist/css/tabler.min.css';
 import './styles/tokens.css';
+import './styles/fields.css';
 import './styles/dashboard.css';
 import './styles/workspace-current.css';
 import './styles/choice-controls.css';

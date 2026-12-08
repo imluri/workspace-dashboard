@@ -54,7 +54,8 @@ The Elements page includes checked, unchecked, mixed and disabled examples. Keep
 - Desktop: fixed header, 242px rail, scrollable navigation and anchored account footer.
 - At 860px and below: the rail is replaced with a rounded search trigger. Account settings remain accessible from the header avatar.
 - The overview uses a 12-column grid with 8px spacing units. Its four summary cards become two columns on narrow screens; work queues and quick actions stack.
-- At 600px and below: table rows become labelled cards, page action buttons share the full row, form grids stack and dialog actions fill the available width.
+- At 760px and below: form grids stack into one column.
+- At 600px and below: fields use 16px text, table rows become labelled cards, page action buttons share the full row and dialog actions fill the available width.
 - Search and record dialogs use the native dialog top layer, with Escape dismissal and browser focus containment.
 - The floating guide clamps to the viewport, supports desktop resizing and can expand. The fullscreen view makes the underlying shell inert until closed.
 
