@@ -16,35 +16,33 @@
   font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1.25;
 }
-.decision-overview .overview-customize summary {
-  min-height: 44px;
-  gap: 8px;
-  padding: 8px 12px;
-}
-.decision-overview .overview-customize summary::-webkit-details-marker,
 .decision-clear-queues summary::-webkit-details-marker {
   display: none;
 }
-.decision-overview .overview-customize fieldset {
-  inset-inline: auto 0;
-  width: min(280px, calc(100vw - 48px));
-  max-height: 75dvh;
-  overflow-y: auto;
-  padding: 16px;
+.overview-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.decision-overview .overview-customize label {
+.overview-options legend {
+  float: none;
+  width: auto;
+  margin: 0 0 8px;
+  font: inherit;
+  font-weight: 600;
+}
+.overview-options .form-check {
+  display: flex;
+  align-items: center;
   min-height: 44px;
-  gap: 8px;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
 }
-.decision-overview .overview-customize .btn {
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  margin-top: 8px;
-}
-.decision-overview .overview-customize .decision-download {
-  justify-content: flex-start;
-  color: var(--link);
+.overview-options .form-check-input {
+  flex: none;
+  margin: 0;
 }
 .decision-overview h2 {
   margin: 0;

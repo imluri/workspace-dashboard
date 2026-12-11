@@ -143,13 +143,15 @@ export function rubberBand(distance: number, dimension: number, coefficient = 0.
 export function topPortalLayer(): HTMLDialogElement | undefined {
   return order.filter((dialog) => dialog.isConnected && dialog.open).at(-1);
 }
+const usesInstantMotion = (dialog: HTMLDialogElement) => dialog.dataset.layerMotion === 'instant';
+
 function stackLayers() {
   const opened = order.filter((dialog) => dialog.isConnected && dialog.open);
   document.body.toggleAttribute('data-portal-layers-open', opened.length > 0);
   opened.forEach((dialog, index) => {
     const depth = opened.length - index - 1;
     dialog.dataset.layerDepth = String(depth);
-    if (!layers.get(dialog)?.closing)
+    if (!usesInstantMotion(dialog) && !layers.get(dialog)?.closing)
       void animatePortalElement(dialog, {
         y: -Math.min(depth, 3) * 14,
         scale: 1 - Math.min(depth, 3) * 0.035,
@@ -214,7 +216,14 @@ function registerLayer(dialog: HTMLDialogElement, opener: HTMLElement | null) {
     },
     { signal },
   );
-  dialog.addEventListener('close', () => unregisterLayer(dialog), { signal });
+  dialog.addEventListener(
+    'close',
+    () => {
+      // A queued close event may arrive after the dialog has already reopened.
+      if (!dialog.open) unregisterLayer(dialog);
+    },
+    { signal },
+  );
   let drag: {
     id: number;
     start: number;
@@ -316,7 +325,7 @@ export function openPortalLayer(dialog: HTMLDialogElement): void {
   }
   if (!dialog.open) dialog.showModal();
   registerLayer(dialog, opener);
-  if (!existing)
+  if (!existing && !usesInstantMotion(dialog))
     void animatePortalElement(
       dialog,
       { y: 0, scale: 1, opacity: 1 },
@@ -330,8 +339,9 @@ export function closePortalLayer(dialog: HTMLDialogElement): Promise<void> {
     return Promise.resolve();
   }
   const state = layers.get(dialog);
-  if (!state) {
+  if (!state || usesInstantMotion(dialog)) {
     dialog.close();
+    unregisterLayer(dialog);
     return Promise.resolve();
   }
   if (state.closingTask) return state.closingTask;

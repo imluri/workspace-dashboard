@@ -2,21 +2,22 @@
 
 Primitives are exported from `src/components/ui.tsx`. They use standard HTML and React props, with Tabler CSS classes and the shared theme tokens.
 
-| Component     | Use                                     | Key props                                                         |
-| ------------- | --------------------------------------- | ----------------------------------------------------------------- |
-| `Button`      | Consistent actions                      | `variant`: primary, secondary, ghost, danger; native button props |
-| `IconButton`  | Centred icon-only action                | Required accessible `label`; native button props                  |
-| `PageHeading` | Page identity and actions               | `eyebrow`, `title`, `description`, `actions`                      |
-| `Card`        | Rounded themed surface/section          | `id`, `className`, children                                       |
-| `Field`       | Label, hint and validation message      | `label`, `htmlFor`, `hint`, `error`, `optional`                   |
-| `Dialog`      | Controlled native modal                 | `open`, `onClose`, `title`, `description`, `busy`, children       |
-| `Badge`       | Quiet category or semantic label        | `tone`, `dot`, children                                           |
-| `StatusBadge` | Common demo status mapping              | `status`                                                          |
-| `Avatar`      | Initials-based identity                 | `name`, `tone`, `size`                                            |
-| `AvatarStack` | Compact team list                       | `names`                                                           |
-| `Progress`    | Labelled progress indicator             | `value`, `label`                                                  |
-| `EmptyState`  | Explain missing results and next action | `title`, `description`, `action`                                  |
-| `ToastRegion` | Provider-driven transient feedback      | Rendered once in the shell                                        |
+| Component      | Use                                     | Key props                                                         |
+| -------------- | --------------------------------------- | ----------------------------------------------------------------- |
+| `Button`       | Consistent actions                      | `variant`: primary, secondary, ghost, danger; native button props |
+| `IconButton`   | Centred icon-only action                | Required accessible `label`; native button props                  |
+| `PageHeading`  | Page identity and actions               | `eyebrow`, `title`, `description`, `actions`                      |
+| `Card`         | Rounded themed surface/section          | `id`, `className`, children                                       |
+| `Field`        | Label, hint and validation message      | `label`, `htmlFor`, `hint`, `error`, `optional`                   |
+| `Dialog`       | Controlled native modal                 | `open`, `onClose`, `title`, `description`, `busy`, children       |
+| `ActionDialog` | Button-opened action or settings modal  | `title`, optional `trigger`, children receive a close function    |
+| `Badge`        | Quiet category or semantic label        | `tone`, `dot`, children                                           |
+| `StatusBadge`  | Common demo status mapping              | `status`                                                          |
+| `Avatar`       | Initials-based identity                 | `name`, `tone`, `size`                                            |
+| `AvatarStack`  | Compact team list                       | `names`                                                           |
+| `Progress`     | Labelled progress indicator             | `value`, `label`                                                  |
+| `EmptyState`   | Explain missing results and next action | `title`, `description`, `action`                                  |
+| `ToastRegion`  | Provider-driven transient feedback      | Rendered once in the shell                                        |
 
 ## Button defaults
 
@@ -50,6 +51,10 @@ The `htmlFor` prop must match the nested control’s `id`. Pass `aria-describedb
 ```
 
 ## Dialogs
+
+Use `ActionDialog` for short action lists or settings. It pairs a labelled button with a native dialog, opens immediately, and returns focus to the button. The content stays mounted when the dialog closes.
+
+See **View options** on Overview and **More actions** on Elements for examples.
 
 Use state to control `open`. The browser handles modal focus containment and background inertness; the shared spring controller restores the opener after closing. Escape closes the highest open layer. Backdrop clicks and the close button request an animated close. Native `close` synchronizes React state after the spring finishes. Add `data-autofocus` to the first field when it should receive initial focus instead of the close button. Pair a `.dialog-body` wrapper with `.dialog-actions` for consistent spacing.
 

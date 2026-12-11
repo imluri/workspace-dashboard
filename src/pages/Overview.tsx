@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { useWorkspace, downloadCsv } from '../store';
 import {
+  ActionDialog,
   Avatar,
   AvatarStack,
   Badge,
@@ -172,44 +173,48 @@ export function Overview() {
       <PageHeading
         title="Overview"
         actions={
-          <details
-            className="overview-customize"
-            onKeyDown={(event) => {
-              if (event.key !== 'Escape') return;
-              event.currentTarget.open = false;
-              event.currentTarget.querySelector('summary')?.focus();
-            }}
+          <ActionDialog
+            title="View options"
+            trigger={
+              <>
+                <IconAdjustments size={16} aria-hidden="true" /> View options
+              </>
+            }
           >
-            <summary>
-              <IconAdjustments size={16} /> View options
-              <IconChevronDown size={14} aria-hidden="true" focusable="false" />
-            </summary>
-            <fieldset data-motion-panel>
-              <legend>Show on this browser</legend>
-              {Object.entries(sections).map(([key, label]) => (
-                <label key={key}>
-                  <input
-                    type="checkbox"
-                    checked={show(key as Section)}
-                    onChange={(event) =>
-                      customize(
-                        event.target.checked
-                          ? hidden.filter((item) => item !== key)
-                          : [...hidden, key as Section],
-                      )
-                    }
-                  />
-                  {label}
-                </label>
-              ))}
-              <Button variant="secondary" onClick={() => customize([])}>
-                Restore all sections
-              </Button>
-              <Button className="decision-download" variant="ghost" onClick={exportOverview}>
-                <IconDownload size={16} /> Download overview CSV
-              </Button>
-            </fieldset>
-          </details>
+            {() => (
+              <>
+                <fieldset className="overview-options">
+                  <legend>Show on this browser</legend>
+                  {Object.entries(sections).map(([key, label]) => (
+                    <label key={key} className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        data-autofocus={key === 'shortcuts' ? '' : undefined}
+                        checked={show(key as Section)}
+                        onChange={(event) =>
+                          customize(
+                            event.target.checked
+                              ? hidden.filter((item) => item !== key)
+                              : [...hidden, key as Section],
+                          )
+                        }
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </fieldset>
+                <div className="dialog-actions">
+                  <Button variant="secondary" onClick={() => customize([])}>
+                    Restore all sections
+                  </Button>
+                  <Button variant="secondary" onClick={exportOverview}>
+                    <IconDownload size={16} aria-hidden="true" /> Download overview CSV
+                  </Button>
+                </div>
+              </>
+            )}
+          </ActionDialog>
         }
       />
 

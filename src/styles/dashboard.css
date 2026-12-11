@@ -1338,6 +1338,25 @@ kbd {
 .workspace-dialog[open] {
   animation: dialog-in 0.18s ease-out;
 }
+.workspace-dialog[data-layer-motion='instant'],
+.workspace-dialog[data-layer-motion='instant']::backdrop {
+  animation: none;
+  transition: none;
+}
+.workspace-dialog[data-layer-motion='instant']::backdrop {
+  backdrop-filter: none;
+}
+.action-dialog-trigger,
+.action-dialog-choices > .btn {
+  min-height: 44px;
+}
+.action-dialog-choices {
+  display: grid;
+  gap: 8px;
+}
+.action-dialog-choices > .btn {
+  justify-content: flex-start;
+}
 .dialog-header {
   display: flex;
   align-items: flex-start;
@@ -1670,45 +1689,6 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-}
-.dropdown {
-  position: relative;
-}
-.dropdown summary {
-  list-style: none;
-}
-.dropdown summary::-webkit-details-marker {
-  display: none;
-}
-.dropdown-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 170px;
-  padding: 5px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: 11px;
-  box-shadow: var(--shadow-floating);
-  z-index: 4;
-}
-.dropdown-panel button,
-.dropdown-panel a {
-  border: none;
-  background: none;
-  text-align: left;
-  padding: 10px;
-  width: 100%;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 7px;
-  font-size: 11px;
-}
-.dropdown-panel button:hover,
-.dropdown-panel a:hover {
-  background: var(--surface-soft);
 }
 .tab-panel {
   padding: 23px 0;

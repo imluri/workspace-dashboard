@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, ComponentPropsWithRef, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -213,6 +213,7 @@ export function Field({
 }
 
 export function Dialog({
+  id,
   open,
   onClose,
   title,
@@ -220,7 +221,9 @@ export function Dialog({
   children,
   className = '',
   busy = false,
+  instant = false,
 }: {
+  id?: string;
   open: boolean;
   onClose: () => void;
   title: string;
@@ -228,6 +231,7 @@ export function Dialog({
   children: ReactNode;
   className?: string;
   busy?: boolean;
+  instant?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   // Preserve details while the close spring runs, including route-owned conditional content.
@@ -247,8 +251,10 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
+      id={id}
       aria-busy={busy || undefined}
       data-layer-busy={busy ? 'true' : undefined}
+      data-layer-motion={instant ? 'instant' : undefined}
       className={`workspace-dialog ${className}`}
       aria-labelledby={titleId}
       aria-describedby={rendered.description ? descriptionId : undefined}
@@ -256,7 +262,9 @@ export function Dialog({
         event.preventDefault();
         if (!busy && topPortalLayer() === event.currentTarget) onClose();
       }}
-      onClose={onClose}
+      onClose={(event) => {
+        if (!event.currentTarget.open) onClose();
+      }}
       onClick={(event) => {
         if (busy || topPortalLayer() !== event.currentTarget) return;
         if (event.target === event.currentTarget) {
@@ -271,7 +279,7 @@ export function Dialog({
         }
       }}
     >
-      <div className="dialog-header" data-layer-handle>
+      <div className="dialog-header" data-layer-handle={instant ? undefined : true}>
         <div>
           <h2 id={titleId}>{rendered.title}</h2>
           {rendered.description && <p id={descriptionId}>{rendered.description}</p>}
@@ -280,6 +288,39 @@ export function Dialog({
       </div>
       {rendered.children}
     </dialog>
+  );
+}
+
+export function ActionDialog({
+  title,
+  trigger = title,
+  children,
+}: {
+  title: string;
+  trigger?: ReactNode;
+  children: (close: () => void) => ReactNode;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button
+        variant="secondary"
+        className="action-dialog-trigger"
+        aria-haspopup="dialog"
+        aria-controls={id}
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          setOpen(true);
+        }}
+      >
+        {trigger}
+      </Button>
+      <Dialog id={id} title={title} open={open} onClose={close} instant>
+        <div className="dialog-body">{children(close)}</div>
+      </Dialog>
+    </>
   );
 }
 

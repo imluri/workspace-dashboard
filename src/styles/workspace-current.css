@@ -54,60 +54,6 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
   font-size: 11px;
   gap: 7px;
 }
-.overview-customize {
-  position: relative;
-}
-.overview-customize summary {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  min-height: 38px;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-control);
-  color: var(--ink);
-  cursor: pointer;
-  list-style: none;
-}
-.overview-customize fieldset {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: 270px;
-  z-index: 20;
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  padding: 15px;
-  box-shadow: var(--shadow-floating);
-}
-.overview-customize legend {
-  float: none;
-  width: auto;
-  margin: 0;
-  padding: 0 5px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.overview-customize label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  font-size: 12px;
-  color: var(--ink);
-}
-.overview-customize input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent);
-}
-.overview-customize p {
-  font-size: 10px;
-  line-height: 1.6;
-  margin-top: 10px;
-}
 .current-quick-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -466,11 +412,6 @@ dialog[data-portal-layer][data-layer-depth]:not([data-layer-depth='0']) {
   }
   .overview-controls > span {
     width: 100%;
-  }
-  .overview-customize fieldset {
-    left: 0;
-    right: auto;
-    width: min(270px, calc(100vw - 40px));
   }
   .current-quick-grid {
     grid-template-columns: 1fr;

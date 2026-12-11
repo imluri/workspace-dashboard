@@ -18,6 +18,7 @@ import {
 import { useWorkspace } from '../store';
 import { ProjectDialog } from '../components/RecordDialogs';
 import {
+  ActionDialog,
   Avatar,
   AvatarStack,
   Badge,
@@ -123,27 +124,27 @@ export function Elements() {
           >
             <IconHeart size={20} fill={liked ? 'currentColor' : 'none'} />
           </IconButton>
-          <details className="dropdown">
-            <summary className="btn btn-secondary">
-              More actions
-              <IconChevronDown size={16} />
-            </summary>
-            <div className="dropdown-panel">
-              <button
-                onClick={(event) => {
-                  toast('Sample duplicated.');
-                  event.currentTarget.closest('details')?.removeAttribute('open');
-                }}
-              >
-                <IconCopy size={16} />
-                Duplicate item
-              </button>
-              <Link to="/settings">
-                <IconExternalLink size={16} />
-                Open settings
-              </Link>
-            </div>
-          </details>
+          <ActionDialog title="More actions">
+            {(close) => (
+              <div className="action-dialog-choices">
+                <Button
+                  variant="secondary"
+                  data-autofocus
+                  onClick={() => {
+                    toast('Sample duplicated.');
+                    close();
+                  }}
+                >
+                  <IconCopy size={16} aria-hidden="true" />
+                  Duplicate item
+                </Button>
+                <Link to="/settings" className="btn btn-secondary" onClick={close}>
+                  <IconExternalLink size={16} aria-hidden="true" />
+                  Open settings
+                </Link>
+              </div>
+            )}
+          </ActionDialog>
           <Link to="/projects" className="btn btn-secondary">
             Link button
             <IconArrowUpRight size={16} />
