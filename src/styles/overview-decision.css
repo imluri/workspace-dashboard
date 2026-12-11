@@ -44,6 +44,11 @@
   flex: none;
   margin: 0;
 }
+@media (max-width: 600px) {
+  .dialog-actions.overview-options-actions {
+    flex-direction: column;
+  }
+}
 .decision-overview h2 {
   margin: 0;
   font-size: 16px;

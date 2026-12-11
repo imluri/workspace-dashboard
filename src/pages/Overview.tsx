@@ -204,7 +204,7 @@ export function Overview() {
                     </label>
                   ))}
                 </fieldset>
-                <div className="dialog-actions">
+                <div className="dialog-actions overview-options-actions">
                   <Button variant="secondary" onClick={() => customize([])}>
                     Restore all sections
                   </Button>
